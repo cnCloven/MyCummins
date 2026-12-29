@@ -86,3 +86,5 @@ python -m http.server 8765 --directory "D:\odx\MyCummins"
 不会请求任何 `.json` 文件；ODX 加载失败时页面显示错误，不回退 JSON。
 
 当前身份/状态/冻结帧提取规则尚未由分析变更填入 ODX，因此真实测试帧会显示空故障结果；页面 DOP 解释器已支持读取 ODX `STRUCTURE` 中的 `VALUE` 参数和 `DTC-DOP` 说明。
+
+verified 2026-12-29
