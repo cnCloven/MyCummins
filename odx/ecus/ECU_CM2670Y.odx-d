@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2670y" OID="id-mm-container-cm2670y">
+    <SHORT-NAME>ECU_CM2670Y</SHORT-NAME>
+    <LONG-NAME>CM2670Y</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2670y-bv" OID="id-mm-ecu-cm2670y-bv">
+        <SHORT-NAME>ECU_CM2670Y</SHORT-NAME>
+        <LONG-NAME>CM2670Y</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2670Y. Confirmed protocol CPP. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+          <PARENT-REF DOCREF="MyCummins_PR" DOCTYPE="CONTAINER" ID-REF="id-mm-pr-cpp" xsi:type="PROTOCOL-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670y-mt-1520" OID="id-mm-ecu-cm2670y-mt-1520">
+        <SHORT-NAME>ECU_CM2670Y_MT_1520</SHORT-NAME>
+        <LONG-NAME>CM2670Y module 1520</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670Y" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670y-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

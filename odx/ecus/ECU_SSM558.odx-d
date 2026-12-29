@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-ssm558" OID="id-mm-container-ssm558">
+    <SHORT-NAME>ECU_SSM558</SHORT-NAME>
+    <LONG-NAME>SSM558</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-ssm558-bv" OID="id-mm-ecu-ssm558-bv">
+        <SHORT-NAME>ECU_SSM558</SHORT-NAME>
+        <LONG-NAME>SSM558</LONG-NAME>
+        <DESC>
+          <p>ECU base variant SSM558. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558-mt-470" OID="id-mm-ecu-ssm558-mt-470">
+        <SHORT-NAME>ECU_SSM558_MT_470</SHORT-NAME>
+        <LONG-NAME>SSM558 module 470</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

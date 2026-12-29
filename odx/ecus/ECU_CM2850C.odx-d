@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2850c" OID="id-mm-container-cm2850c">
+    <SHORT-NAME>ECU_CM2850C</SHORT-NAME>
+    <LONG-NAME>CM2850C</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2850c-bv" OID="id-mm-ecu-cm2850c-bv">
+        <SHORT-NAME>ECU_CM2850C</SHORT-NAME>
+        <LONG-NAME>CM2850C</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2850C. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2850c-mt-1606" OID="id-mm-ecu-cm2850c-mt-1606">
+        <SHORT-NAME>ECU_CM2850C_MT_1606</SHORT-NAME>
+        <LONG-NAME>CM2850C module 1606</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2850C" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2850c-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2850c-mt-1607" OID="id-mm-ecu-cm2850c-mt-1607">
+        <SHORT-NAME>ECU_CM2850C_MT_1607</SHORT-NAME>
+        <LONG-NAME>CM2850C module 1607</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2850C" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2850c-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2850c-mt-1608" OID="id-mm-ecu-cm2850c-mt-1608">
+        <SHORT-NAME>ECU_CM2850C_MT_1608</SHORT-NAME>
+        <LONG-NAME>CM2850C module 1608</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2850C" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2850c-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2850c-mt-1609" OID="id-mm-ecu-cm2850c-mt-1609">
+        <SHORT-NAME>ECU_CM2850C_MT_1609</SHORT-NAME>
+        <LONG-NAME>CM2850C module 1609</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2850C" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2850c-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

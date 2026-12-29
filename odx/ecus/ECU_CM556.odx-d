@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm556" OID="id-mm-container-cm556">
+    <SHORT-NAME>ECU_CM556</SHORT-NAME>
+    <LONG-NAME>CM556</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm556-bv" OID="id-mm-ecu-cm556-bv">
+        <SHORT-NAME>ECU_CM556</SHORT-NAME>
+        <LONG-NAME>CM556</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM556. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g0" xsi:type="ECU-SHARED-DATA-REF"/>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm556-mt-0" OID="id-mm-ecu-cm556-mt-0">
+        <SHORT-NAME>ECU_CM556_MT_0</SHORT-NAME>
+        <LONG-NAME>CM556 module 0</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM556" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm556-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm556-mt-21" OID="id-mm-ecu-cm556-mt-21">
+        <SHORT-NAME>ECU_CM556_MT_21</SHORT-NAME>
+        <LONG-NAME>CM556 module 21</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM556" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm556-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm556-mt-23" OID="id-mm-ecu-cm556-mt-23">
+        <SHORT-NAME>ECU_CM556_MT_23</SHORT-NAME>
+        <LONG-NAME>CM556 module 23</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM556" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm556-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm556-mt-470" OID="id-mm-ecu-cm556-mt-470">
+        <SHORT-NAME>ECU_CM556_MT_470</SHORT-NAME>
+        <LONG-NAME>CM556 module 470</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM556" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm556-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

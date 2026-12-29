@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-ssm558_cm2358" OID="id-mm-container-ssm558_cm2358">
+    <SHORT-NAME>ECU_SSM558_CM2358</SHORT-NAME>
+    <LONG-NAME>SSM558/CM2358</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-ssm558_cm2358-bv" OID="id-mm-ecu-ssm558_cm2358-bv">
+        <SHORT-NAME>ECU_SSM558_CM2358</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358</LONG-NAME>
+        <DESC>
+          <p>ECU base variant SSM558/CM2358. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-0" OID="id-mm-ecu-ssm558_cm2358-mt-0">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_0</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 0</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-55" OID="id-mm-ecu-ssm558_cm2358-mt-55">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_55</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 55</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-63" OID="id-mm-ecu-ssm558_cm2358-mt-63">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_63</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 63</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-64" OID="id-mm-ecu-ssm558_cm2358-mt-64">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_64</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 64</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-67" OID="id-mm-ecu-ssm558_cm2358-mt-67">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_67</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 67</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-68" OID="id-mm-ecu-ssm558_cm2358-mt-68">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_68</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 68</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-70" OID="id-mm-ecu-ssm558_cm2358-mt-70">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_70</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 70</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-72" OID="id-mm-ecu-ssm558_cm2358-mt-72">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_72</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 72</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-73" OID="id-mm-ecu-ssm558_cm2358-mt-73">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_73</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 73</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-79" OID="id-mm-ecu-ssm558_cm2358-mt-79">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_79</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 79</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-1155" OID="id-mm-ecu-ssm558_cm2358-mt-1155">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_1155</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 1155</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-1163" OID="id-mm-ecu-ssm558_cm2358-mt-1163">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_1163</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 1163</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-1164" OID="id-mm-ecu-ssm558_cm2358-mt-1164">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_1164</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 1164</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-1167" OID="id-mm-ecu-ssm558_cm2358-mt-1167">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_1167</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 1167</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-1168" OID="id-mm-ecu-ssm558_cm2358-mt-1168">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_1168</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 1168</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-1170" OID="id-mm-ecu-ssm558_cm2358-mt-1170">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_1170</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 1170</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-1172" OID="id-mm-ecu-ssm558_cm2358-mt-1172">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_1172</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 1172</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-1173" OID="id-mm-ecu-ssm558_cm2358-mt-1173">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_1173</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 1173</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ssm558_cm2358-mt-1179" OID="id-mm-ecu-ssm558_cm2358-mt-1179">
+        <SHORT-NAME>ECU_SSM558_CM2358_MT_1179</SHORT-NAME>
+        <LONG-NAME>SSM558/CM2358 module 1179</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_SSM558_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ssm558_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

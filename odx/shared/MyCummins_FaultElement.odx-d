@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-fault-element" OID="id-mm-container-fault-element">
+    <SHORT-NAME>MyCummins_FaultElement</SHORT-NAME>
+    <LONG-NAME>MyCummins Fault Array Element</LONG-NAME>
+    <ECU-SHARED-DATAS>
+      <ECU-SHARED-DATA ID="id-mm-sd-fault-element" OID="id-mm-sd-fault-element">
+        <SHORT-NAME>SD_FAULT_ELEMENT</SHORT-NAME>
+        <LONG-NAME>Fault array element layout</LONG-NAME>
+        <DESC>
+          <p>One element of parameter 16786053 (TokensMapping array id 1). ism40.cic offset 86804: token 199008 at byte 8, token 199009 at byte 12, token 199010 at byte 16. Each field is 4 bytes, little-endian. The 4-byte value at byte 8 is the FaultCode used as TROUBLE-CODE in MyCummins_SD. Fault type 1 means Active, any other value means Inactive. The bus frame that fills this element is not in this structure: DataService.ReadParameter has no method body.</p>
+        </DESC>
+        <DIAG-DATA-DICTIONARY-SPEC>
+          <DATA-OBJECT-PROPS>
+            <DATA-OBJECT-PROP ID="id-mm-dop-uint32-le" OID="id-mm-dop-uint32-le">
+              <SHORT-NAME>DOP_UINT32_LE</SHORT-NAME>
+              <LONG-NAME>Unsigned 32-bit little-endian integer</LONG-NAME>
+              <COMPU-METHOD>
+                <CATEGORY>IDENTICAL</CATEGORY>
+              </COMPU-METHOD>
+              <DIAG-CODED-TYPE xsi:type="STANDARD-LENGTH-TYPE" BASE-DATA-TYPE="A_UINT32" BASE-TYPE-ENCODING="NONE">
+                <BIT-LENGTH>32</BIT-LENGTH>
+              </DIAG-CODED-TYPE>
+              <PHYSICAL-TYPE BASE-DATA-TYPE="A_UINT32" DISPLAY-RADIX="DEC"/>
+            </DATA-OBJECT-PROP>
+          </DATA-OBJECT-PROPS>
+          <STRUCTURES>
+            <STRUCTURE ID="id-mm-struct-fault-element" OID="id-mm-struct-fault-element">
+              <SHORT-NAME>FaultArrayElement</SHORT-NAME>
+              <LONG-NAME>INSITE fault array element</LONG-NAME>
+              <PARAMS>
+                <PARAM SEMANTIC="fault-code" xsi:type="VALUE">
+                  <SHORT-NAME>FaultCode</SHORT-NAME>
+                  <LONG-NAME>Fault code, token 199008, parameter 16786048</LONG-NAME>
+                  <BYTE-POSITION>8</BYTE-POSITION>
+                  <BIT-POSITION>0</BIT-POSITION>
+                  <DOP-REF ID-REF="id-mm-dop-uint32-le"/>
+                </PARAM>
+                <PARAM SEMANTIC="fault-type" xsi:type="VALUE">
+                  <SHORT-NAME>FaultType</SHORT-NAME>
+                  <LONG-NAME>Fault type, token 199009, parameter 16786047; 1 is Active</LONG-NAME>
+                  <BYTE-POSITION>12</BYTE-POSITION>
+                  <BIT-POSITION>0</BIT-POSITION>
+                  <DOP-REF ID-REF="id-mm-dop-uint32-le"/>
+                </PARAM>
+                <PARAM SEMANTIC="fault-count" xsi:type="VALUE">
+                  <SHORT-NAME>FaultCount</SHORT-NAME>
+                  <LONG-NAME>Occurrence count, token 199010 in the module record</LONG-NAME>
+                  <BYTE-POSITION>16</BYTE-POSITION>
+                  <BIT-POSITION>0</BIT-POSITION>
+                  <DOP-REF ID-REF="id-mm-dop-uint32-le"/>
+                </PARAM>
+              </PARAMS>
+            </STRUCTURE>
+          </STRUCTURES>
+        </DIAG-DATA-DICTIONARY-SPEC>
+      </ECU-SHARED-DATA>
+    </ECU-SHARED-DATAS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

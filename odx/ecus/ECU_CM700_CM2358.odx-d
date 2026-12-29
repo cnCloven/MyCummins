@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm700_cm2358" OID="id-mm-container-cm700_cm2358">
+    <SHORT-NAME>ECU_CM700_CM2358</SHORT-NAME>
+    <LONG-NAME>CM700/CM2358</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm700_cm2358-bv" OID="id-mm-ecu-cm700_cm2358-bv">
+        <SHORT-NAME>ECU_CM700_CM2358</SHORT-NAME>
+        <LONG-NAME>CM700/CM2358</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM700/CM2358. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm700_cm2358-mt-0" OID="id-mm-ecu-cm700_cm2358-mt-0">
+        <SHORT-NAME>ECU_CM700_CM2358_MT_0</SHORT-NAME>
+        <LONG-NAME>CM700/CM2358 module 0</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM700_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm700_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm700_cm2358-mt-62" OID="id-mm-ecu-cm700_cm2358-mt-62">
+        <SHORT-NAME>ECU_CM700_CM2358_MT_62</SHORT-NAME>
+        <LONG-NAME>CM700/CM2358 module 62</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM700_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm700_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm700_cm2358-mt-65" OID="id-mm-ecu-cm700_cm2358-mt-65">
+        <SHORT-NAME>ECU_CM700_CM2358_MT_65</SHORT-NAME>
+        <LONG-NAME>CM700/CM2358 module 65</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM700_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm700_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm700_cm2358-mt-66" OID="id-mm-ecu-cm700_cm2358-mt-66">
+        <SHORT-NAME>ECU_CM700_CM2358_MT_66</SHORT-NAME>
+        <LONG-NAME>CM700/CM2358 module 66</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM700_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm700_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm700_cm2358-mt-77" OID="id-mm-ecu-cm700_cm2358-mt-77">
+        <SHORT-NAME>ECU_CM700_CM2358_MT_77</SHORT-NAME>
+        <LONG-NAME>CM700/CM2358 module 77</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM700_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm700_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm700_cm2358-mt-78" OID="id-mm-ecu-cm700_cm2358-mt-78">
+        <SHORT-NAME>ECU_CM700_CM2358_MT_78</SHORT-NAME>
+        <LONG-NAME>CM700/CM2358 module 78</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM700_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm700_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm700_cm2358-mt-1162" OID="id-mm-ecu-cm700_cm2358-mt-1162">
+        <SHORT-NAME>ECU_CM700_CM2358_MT_1162</SHORT-NAME>
+        <LONG-NAME>CM700/CM2358 module 1162</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM700_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm700_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm700_cm2358-mt-1165" OID="id-mm-ecu-cm700_cm2358-mt-1165">
+        <SHORT-NAME>ECU_CM700_CM2358_MT_1165</SHORT-NAME>
+        <LONG-NAME>CM700/CM2358 module 1165</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM700_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm700_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm700_cm2358-mt-1166" OID="id-mm-ecu-cm700_cm2358-mt-1166">
+        <SHORT-NAME>ECU_CM700_CM2358_MT_1166</SHORT-NAME>
+        <LONG-NAME>CM700/CM2358 module 1166</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM700_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm700_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm700_cm2358-mt-1177" OID="id-mm-ecu-cm700_cm2358-mt-1177">
+        <SHORT-NAME>ECU_CM700_CM2358_MT_1177</SHORT-NAME>
+        <LONG-NAME>CM700/CM2358 module 1177</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM700_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm700_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm700_cm2358-mt-1178" OID="id-mm-ecu-cm700_cm2358-mt-1178">
+        <SHORT-NAME>ECU_CM700_CM2358_MT_1178</SHORT-NAME>
+        <LONG-NAME>CM700/CM2358 module 1178</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM700_CM2358" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm700_cm2358-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

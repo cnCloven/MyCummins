@@ -1,0 +1,20 @@
+{
+  "J1939": {
+    "start": null,
+    "length": null,
+    "map": {},
+    "note": "没有观察结果：GetFaultStatus（RVA 0x00C3C120）的反编译中未观察到 J1939 的状态字节起点、长度或原始值到 Active、Inactive、Pending、Unknown、Invalid、none 的对应。"
+  },
+  "J1708": {
+    "start": null,
+    "length": null,
+    "map": {},
+    "note": "没有观察结果：GetFaultStatus（RVA 0x00C3C120）的反编译中未观察到 J1708 的状态字节起点、长度或原始值到 Active、Inactive、Pending、Unknown、Invalid、none 的对应。"
+  },
+  "UDS": {
+    "start": null,
+    "length": null,
+    "map": {},
+    "note": "没有观察结果：GetFaultStatus（RVA 0x00C3C120）的反编译中未观察到 UDS 的状态字节起点、长度或原始值到 Active、Inactive、Pending、Unknown、Invalid、none 的对应。"
+  }
+}

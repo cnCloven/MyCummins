@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-aftertreatment_diesel_exhaust_fluid_controller" OID="id-mm-container-aftertreatment_diesel_exhaust_fluid_controller">
+    <SHORT-NAME>ECU_Aftertreatment_Diesel_Exhaust_Fluid_Controller</SHORT-NAME>
+    <LONG-NAME>Aftertreatment Diesel Exhaust Fluid Controller</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-aftertreatment_diesel_exhaust_fluid_controller-bv" OID="id-mm-ecu-aftertreatment_diesel_exhaust_fluid_controller-bv">
+        <SHORT-NAME>ECU_Aftertreatment_Diesel_Exhaust_Fluid_Controller</SHORT-NAME>
+        <LONG-NAME>Aftertreatment Diesel Exhaust Fluid Controller</LONG-NAME>
+        <DESC>
+          <p>ECU base variant Aftertreatment Diesel Exhaust Fluid Controller. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-aftertreatment_diesel_exhaust_fluid_controller-mt-2000" OID="id-mm-ecu-aftertreatment_diesel_exhaust_fluid_controller-mt-2000">
+        <SHORT-NAME>ECU_Aftertreatment_Diesel_Exhaust_Fluid_Controller_MT_2000</SHORT-NAME>
+        <LONG-NAME>Aftertreatment Diesel Exhaust Fluid Controller module 2000</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_Aftertreatment_Diesel_Exhaust_Fluid_Controller" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-aftertreatment_diesel_exhaust_fluid_controller-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

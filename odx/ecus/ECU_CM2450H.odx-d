@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2450h" OID="id-mm-container-cm2450h">
+    <SHORT-NAME>ECU_CM2450H</SHORT-NAME>
+    <LONG-NAME>CM2450H</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2450h-bv" OID="id-mm-ecu-cm2450h-bv">
+        <SHORT-NAME>ECU_CM2450H</SHORT-NAME>
+        <LONG-NAME>CM2450H</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2450H. Confirmed protocol CPP. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+          <PARENT-REF DOCREF="MyCummins_PR" DOCTYPE="CONTAINER" ID-REF="id-mm-pr-cpp" xsi:type="PROTOCOL-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450h-mt-1460" OID="id-mm-ecu-cm2450h-mt-1460">
+        <SHORT-NAME>ECU_CM2450H_MT_1460</SHORT-NAME>
+        <LONG-NAME>CM2450H module 1460</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450H" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450h-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

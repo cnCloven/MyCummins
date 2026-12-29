@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2450l" OID="id-mm-container-cm2450l">
+    <SHORT-NAME>ECU_CM2450L</SHORT-NAME>
+    <LONG-NAME>CM2450L</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2450l-bv" OID="id-mm-ecu-cm2450l-bv">
+        <SHORT-NAME>ECU_CM2450L</SHORT-NAME>
+        <LONG-NAME>CM2450L</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2450L. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1818" OID="id-mm-ecu-cm2450l-mt-1818">
+        <SHORT-NAME>ECU_CM2450L_MT_1818</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1818</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1819" OID="id-mm-ecu-cm2450l-mt-1819">
+        <SHORT-NAME>ECU_CM2450L_MT_1819</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1819</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1820" OID="id-mm-ecu-cm2450l-mt-1820">
+        <SHORT-NAME>ECU_CM2450L_MT_1820</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1820</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1830" OID="id-mm-ecu-cm2450l-mt-1830">
+        <SHORT-NAME>ECU_CM2450L_MT_1830</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1830</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1910" OID="id-mm-ecu-cm2450l-mt-1910">
+        <SHORT-NAME>ECU_CM2450L_MT_1910</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1910</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1931" OID="id-mm-ecu-cm2450l-mt-1931">
+        <SHORT-NAME>ECU_CM2450L_MT_1931</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1931</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1932" OID="id-mm-ecu-cm2450l-mt-1932">
+        <SHORT-NAME>ECU_CM2450L_MT_1932</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1932</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1933" OID="id-mm-ecu-cm2450l-mt-1933">
+        <SHORT-NAME>ECU_CM2450L_MT_1933</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1933</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1934" OID="id-mm-ecu-cm2450l-mt-1934">
+        <SHORT-NAME>ECU_CM2450L_MT_1934</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1934</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1935" OID="id-mm-ecu-cm2450l-mt-1935">
+        <SHORT-NAME>ECU_CM2450L_MT_1935</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1935</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1936" OID="id-mm-ecu-cm2450l-mt-1936">
+        <SHORT-NAME>ECU_CM2450L_MT_1936</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1936</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1937" OID="id-mm-ecu-cm2450l-mt-1937">
+        <SHORT-NAME>ECU_CM2450L_MT_1937</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1937</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1938" OID="id-mm-ecu-cm2450l-mt-1938">
+        <SHORT-NAME>ECU_CM2450L_MT_1938</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1938</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1939" OID="id-mm-ecu-cm2450l-mt-1939">
+        <SHORT-NAME>ECU_CM2450L_MT_1939</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1939</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1941" OID="id-mm-ecu-cm2450l-mt-1941">
+        <SHORT-NAME>ECU_CM2450L_MT_1941</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1941</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1942" OID="id-mm-ecu-cm2450l-mt-1942">
+        <SHORT-NAME>ECU_CM2450L_MT_1942</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1942</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1943" OID="id-mm-ecu-cm2450l-mt-1943">
+        <SHORT-NAME>ECU_CM2450L_MT_1943</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1943</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1944" OID="id-mm-ecu-cm2450l-mt-1944">
+        <SHORT-NAME>ECU_CM2450L_MT_1944</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1944</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1945" OID="id-mm-ecu-cm2450l-mt-1945">
+        <SHORT-NAME>ECU_CM2450L_MT_1945</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1945</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1946" OID="id-mm-ecu-cm2450l-mt-1946">
+        <SHORT-NAME>ECU_CM2450L_MT_1946</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1946</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1947" OID="id-mm-ecu-cm2450l-mt-1947">
+        <SHORT-NAME>ECU_CM2450L_MT_1947</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1947</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1948" OID="id-mm-ecu-cm2450l-mt-1948">
+        <SHORT-NAME>ECU_CM2450L_MT_1948</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1948</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1949" OID="id-mm-ecu-cm2450l-mt-1949">
+        <SHORT-NAME>ECU_CM2450L_MT_1949</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1949</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1950" OID="id-mm-ecu-cm2450l-mt-1950">
+        <SHORT-NAME>ECU_CM2450L_MT_1950</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1950</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1951" OID="id-mm-ecu-cm2450l-mt-1951">
+        <SHORT-NAME>ECU_CM2450L_MT_1951</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1951</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1952" OID="id-mm-ecu-cm2450l-mt-1952">
+        <SHORT-NAME>ECU_CM2450L_MT_1952</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1952</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1953" OID="id-mm-ecu-cm2450l-mt-1953">
+        <SHORT-NAME>ECU_CM2450L_MT_1953</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1953</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2450l-mt-1954" OID="id-mm-ecu-cm2450l-mt-1954">
+        <SHORT-NAME>ECU_CM2450L_MT_1954</SHORT-NAME>
+        <LONG-NAME>CM2450L module 1954</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2450L" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2450l-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

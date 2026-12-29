@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm850" OID="id-mm-container-cm850">
+    <SHORT-NAME>ECU_CM850</SHORT-NAME>
+    <LONG-NAME>CM850</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm850-bv" OID="id-mm-ecu-cm850-bv">
+        <SHORT-NAME>ECU_CM850</SHORT-NAME>
+        <LONG-NAME>CM850</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM850. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g0" xsi:type="ECU-SHARED-DATA-REF"/>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm850-mt-104" OID="id-mm-ecu-cm850-mt-104">
+        <SHORT-NAME>ECU_CM850_MT_104</SHORT-NAME>
+        <LONG-NAME>CM850 module 104</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM850" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm850-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm850-mt-108" OID="id-mm-ecu-cm850-mt-108">
+        <SHORT-NAME>ECU_CM850_MT_108</SHORT-NAME>
+        <LONG-NAME>CM850 module 108</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM850" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm850-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm850-mt-114" OID="id-mm-ecu-cm850-mt-114">
+        <SHORT-NAME>ECU_CM850_MT_114</SHORT-NAME>
+        <LONG-NAME>CM850 module 114</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM850" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm850-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm850-mt-118" OID="id-mm-ecu-cm850-mt-118">
+        <SHORT-NAME>ECU_CM850_MT_118</SHORT-NAME>
+        <LONG-NAME>CM850 module 118</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM850" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm850-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm850-mt-124" OID="id-mm-ecu-cm850-mt-124">
+        <SHORT-NAME>ECU_CM850_MT_124</SHORT-NAME>
+        <LONG-NAME>CM850 module 124</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM850" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm850-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm850-mt-128" OID="id-mm-ecu-cm850-mt-128">
+        <SHORT-NAME>ECU_CM850_MT_128</SHORT-NAME>
+        <LONG-NAME>CM850 module 128</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM850" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm850-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm850-mt-220" OID="id-mm-ecu-cm850-mt-220">
+        <SHORT-NAME>ECU_CM850_MT_220</SHORT-NAME>
+        <LONG-NAME>CM850 module 220</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM850" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm850-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

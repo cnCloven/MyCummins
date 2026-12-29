@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm1940" OID="id-mm-container-cm1940">
+    <SHORT-NAME>ECU_CM1940</SHORT-NAME>
+    <LONG-NAME>CM1940</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm1940-bv" OID="id-mm-ecu-cm1940-bv">
+        <SHORT-NAME>ECU_CM1940</SHORT-NAME>
+        <LONG-NAME>CM1940</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM1940. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm1940-mt-1668" OID="id-mm-ecu-cm1940-mt-1668">
+        <SHORT-NAME>ECU_CM1940_MT_1668</SHORT-NAME>
+        <LONG-NAME>CM1940 module 1668</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM1940" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm1940-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm1940-mt-1677" OID="id-mm-ecu-cm1940-mt-1677">
+        <SHORT-NAME>ECU_CM1940_MT_1677</SHORT-NAME>
+        <LONG-NAME>CM1940 module 1677</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM1940" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm1940-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm1940-mt-1767" OID="id-mm-ecu-cm1940-mt-1767">
+        <SHORT-NAME>ECU_CM1940_MT_1767</SHORT-NAME>
+        <LONG-NAME>CM1940 module 1767</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM1940" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm1940-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

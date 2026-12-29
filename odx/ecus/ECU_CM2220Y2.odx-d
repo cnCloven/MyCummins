@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2220y2" OID="id-mm-container-cm2220y2">
+    <SHORT-NAME>ECU_CM2220Y2</SHORT-NAME>
+    <LONG-NAME>CM2220Y2</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2220y2-bv" OID="id-mm-ecu-cm2220y2-bv">
+        <SHORT-NAME>ECU_CM2220Y2</SHORT-NAME>
+        <LONG-NAME>CM2220Y2</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2220Y2. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2220y2-mt-1836" OID="id-mm-ecu-cm2220y2-mt-1836">
+        <SHORT-NAME>ECU_CM2220Y2_MT_1836</SHORT-NAME>
+        <LONG-NAME>CM2220Y2 module 1836</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2220Y2" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2220y2-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MyCummins</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; max-width: 40rem; background: #1c1c1c; color: #e8e8e8; }
+  button { color: #e8e8e8; background: #2a2a2a; border: 1px solid #555; padding: 0.35rem 0.8rem; }
+  button[aria-pressed="true"] { background: #8a8a8a; color: #1c1c1c; border-color: #8a8a8a; font-weight: bold; }
+  textarea, pre, input { width: 100%; box-sizing: border-box; font-family: monospace; color: #e8e8e8; background: #2a2a2a; border: 1px solid #555; }
+  textarea { height: 10rem; }
+  input { width: 8rem; padding: 0.35rem; }
+  #insite-reason { color: #c8c8c8; }
+  pre { min-height: 3rem; padding: 0.5rem; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>MyCummins</h1>
+<div>
+  <button type="button" data-protocol="J1939" aria-pressed="false">J1939</button>
+  <button type="button" data-protocol="J1708" aria-pressed="false">J1708</button>
+  <button type="button" data-protocol="UDS" aria-pressed="false">UDS</button>
+  <button type="button" data-protocol="ISD" aria-pressed="true">ISD/0x81</button>
+</div>
+<p>
+  <label for="frame">报文</label><br>
+  <textarea id="frame"></textarea>
+</p>
+<p>
+  <button type="button" id="print">打印</button>
+  <button type="button" id="restore">恢复默认</button>
+</p>
+<h2>结果</h2>
+<div>
+  <button type="button" data-result="ecu" aria-pressed="false">ECU识别</button>
+  <button type="button" data-result="dtc" aria-pressed="true">DTC</button>
+</div>
+<pre id="ecu-out" hidden>ECU识别还没有写入页面。现有 ODX 文件里没有 ECU 名字、模块号、产品号的提取规则，所以这里还解不出内容。</pre>
+<pre id="faults"></pre>
+<h2>INSITE 库</h2>
+<p id="insite-reason">报文要写成 simudata 那样：去掉时间戳，一行以 REQ= 或 RES= 开头，字节用空格分开。REQ 是诊断仪请求，RES 是 ECU 答复。0x81 读码会话（ISD/0x81 按钮）把读码 REQ 三行和 RES 七行一起贴入后可直接解出 5 字节故障码；标准 RES 走 FECA/FECB。故障码取出后调用安装目录里的 Cummins.INSITE.Kernel.MetadataServices.dll。</p>
+<p>
+  <button type="button" id="insite-read">从 DLL 读取</button>
+  <button type="button" id="insite-copy">复制</button>
+</p>
+<pre id="insite-out">尚未读取</pre>
+<script>
+var DEFAULTS = {
+  J1939: "Req=83 18 EA 00 F9 CB FE 00\nRes=88 18 FE CB 00 00 FF 01 00 00 00 FF FF",
+  J1708: "80 C2 03 64 11 01",
+  UDS: "59 02 FF 01 23 00 2F",
+  ISD: [
+    "REQ=88 18 EF 00 F9 10 0C 00 02 FF 00 EF 00",
+    "REQ=88 18 EF 00 F9 01 81 00 C3 00 02 10 03",
+    "REQ=88 18 EF 00 F9 02 01 01 00 22 85 FF FF",
+    "RES=88 1C EC F9 00 10 27 00 06 FF 00 EF 00",
+    "RES=88 1C EB F9 00 01 81 00 C3 01 01 01 03",
+    "RES=88 1C EB F9 00 02 00 06 00 F1 00 14 01",
+    "RES=88 1C EB F9 00 03 13 54 00 73 01 06 89",
+    "RES=88 1C EB F9 00 04 00 01 00 06 87 00 02",
+    "RES=88 1C EB F9 00 05 00 04 5D 00 0E 00 10",
+    "RES=88 1C EB F9 00 06 8E 00 20 00 FF FF FF"
+  ].join("\n")
+};
+var drafts = {
+  J1939: DEFAULTS.J1939,
+  J1708: DEFAULTS.J1708,
+  UDS: DEFAULTS.UDS,
+  ISD: DEFAULTS.ISD
+};
+var current = "ISD";
+var frame = document.getElementById("frame");
+var faults = document.getElementById("faults");
+var ecuOut = document.getElementById("ecu-out");
+var resultButtons = document.querySelectorAll("[data-result]");
+var protocolButtons = document.querySelectorAll("[data-protocol]");
+var SHARED_URL = "odx/shared/MyCummins_SD.odx-d";
+var FAULT_MODEL_URL = "fault_code_model.xml";
+var ECU_URLS = {
+  J1939: "odx/ecus/ECU_J1939.odx-d",
+  J1708: "odx/ecus/ECU_J1708.odx-d",
+  UDS: "odx/ecus/ECU_J1939.odx-d"
+};
+var NO_DESCRIPTION = "没有说明";
+var FREEZE_FRAME_URL = "fault-freeze-frame.json";
+var STATUS_URL = "fault-code-status.json";
+var IDENTITY_URL = "fault-code-identity.json";
+var odxRequests = {};
+var freezeFrameRequest = null;
+var statusRequest = null;
+var identityRequest = null;
+
+frame.value = drafts[current];
+
+function hexBytes(text) {
+  var digits = String(text).match(/[0-9A-Fa-f]/g) || [];
+  var bytes = [];
+  var i;
+  for (i = 0; i + 1 < digits.length; i += 2) {
+    bytes.push((digits[i] + digits[i + 1]).toUpperCase());
+  }
+  return bytes;
+}
+
+function firstChildText(element, tagName) {
+  if (!element) return null;
+  var nodes = element.getElementsByTagName(tagName);
+  if (!nodes.length) return null;
+  return nodes[0].textContent;
+}
+
+function fetchOdxXml(url) {
+  return fetch(url)
+    .then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status + " " + url);
+      return response.text();
+    })
+    .then(function (text) {
+      var doc = new DOMParser().parseFromString(text, "application/xml");
+      if (doc.getElementsByTagName("parsererror").length) {
+        throw new Error("XML 解析失败: " + url);
+      }
+      return doc;
+    });
+}
+
+function indexById(doc, index) {
+  var nodes = doc.getElementsByTagName("*");
+  var i;
+  for (i = 0; i < nodes.length; i++) {
+    if (nodes[i].getAttribute && nodes[i].getAttribute("ID")) {
+      index[nodes[i].getAttribute("ID")] = nodes[i];
+    }
+  }
+  return index;
+}
+
+function parseDtcTable(doc) {
+  var out = {};
+  var tables = doc.getElementsByTagName("DTC");
+  var i;
+  var nodes;
+  var id;
+  for (i = 0; i < tables.length; i++) {
+    nodes = tables[i].getElementsByTagName("SHORT-NAME");
+    id = nodes.length ? nodes[0].textContent.trim() : "";
+    if (!id) continue;
+    out[id] = "";
+  }
+  return out;
+}
+
+function parseFaultDescriptions(sharedDoc, modelDoc) {
+  var out = {};
+  var tables = sharedDoc.getElementsByTagName("DTC");
+  var i, tc, text;
+  for (i = 0; i < tables.length; i++) {
+    tc = firstChildText(tables[i], "TROUBLE-CODE");
+    text = firstChildText(tables[i], "TEXT");
+    if (tc !== null && text) out[String(tc).trim()] = text;
+  }
+  if (modelDoc && modelDoc.getElementsByTagName) {
+    var faults = modelDoc.getElementsByTagName("FAULT");
+    for (i = 0; i < faults.length; i++) {
+      var fcode = faults[i].getAttribute("CODE");
+      if (!fcode || out[fcode]) continue;
+      var texts = faults[i].getElementsByTagName("TEXT");
+      var zh = "";
+      var j;
+      for (j = 0; j < texts.length; j++) {
+        if (texts[j].getAttribute("LANG") === "ZH") { zh = texts[j].textContent.trim(); break; }
+      }
+      if (zh) out[fcode] = zh;
+    }
+  }
+  return out;
+}
+
+function parseTextTable(dop) {
+  var values = {};
+  var nodes = dop.getElementsByTagName("DEFINITION-REF");
+  var i;
+  var lower;
+  var upper;
+  var vt;
+  var lo;
+  var hi;
+  var j;
+  for (i = 0; i < nodes.length; i++) {
+    if (nodes[i].getAttribute && /TEXT-STRING$/i.test(nodes[i].getAttribute("ID-REF"))) {
+      vt = firstChildText(nodes[i].parentNode, "VAL");
+      lower = firstChildText(nodes[i].parentNode, "LOWER-LIMIT");
+      upper = firstChildText(nodes[i].parentNode, "UPPER-LIMIT");
+      if (lower === null || upper === null) continue;
+      lo = parseInt(lower, 10);
+      hi = parseInt(upper, 10);
+      if (!isFinite(lo) || !isFinite(hi)) continue;
+      for (j = lo; j <= hi; j++) values[String(j)] = vt === null ? "" : vt;
+    }
+  }
+  return values;
+}
+
+function parseDop(dop) {
+  if (!dop) return null;
+  var coded = dop.getElementsByTagName("DIAG-CODED-TYPE")[0];
+  var bitLength = coded ? firstChildText(coded, "BIT-LENGTH") : null;
+  var le = coded ? firstChildText(coded, "BYTE-ORDER") : null;
+  return {
+    bitLength: parseInt(bitLength, 10),
+    littleEndian: le === null ? false : /LSBFIRST/i.test(le),
+    bitMask: null,
+    values: parseTextTable(dop)
+  };
+}
+
+function parseStructures(ecuDoc, idIndex) {
+  var out = [];
+  var structs = ecuDoc.getElementsByTagName("STRUCTURE");
+  var i;
+  var fields;
+  var j;
+  var field;
+  var semantic;
+  var bytePos;
+  var bitPos;
+  var refs;
+  var refNode;
+  var row;
+  for (i = 0; i < structs.length; i++) {
+    fields = structs[i].getElementsByTagName("ELEMENT");
+    row = [];
+    for (j = 0; j < fields.length; j++) {
+      field = fields[j];
+      semantic = field.getAttribute ? field.getAttribute("SEMANTIC") || "" : "";
+      bytePos = field.getAttribute ? field.getAttribute("BYTE-POSITION") : null;
+      bitPos = field.getAttribute ? field.getAttribute("BIT-POSITION") : null;
+      if (bytePos === null) continue;
+      refs = field.getElementsByTagName("DIAG-CODED-TYPE");
+      refNode = null;
+      if (refs.length) {
+        refs = refs[0].getAttribute("ID-REF");
+        if (refs) refNode = idIndex[refs.replace("#", "")];
+      }
+      row.push({
+        semantic: semantic,
+        bytePos: parseInt(bytePos, 10),
+        bitPos: bitPos === null ? 0 : parseInt(bitPos, 10),
+        dop: refNode ? parseDop(refNode) : { bitLength: 0, littleEndian: false, bitMask: null, values: {} }
+      });
+    }
+    out.push(row);
+  }
+  return out;
+}
+
+function parseOdxPackage(sharedDoc, ecuDoc, protocol, modelDoc) {
+  var idIndex = indexById(sharedDoc, {});
+  idIndex = indexById(ecuDoc, idIndex);
+  return {
+    protocol: protocol,
+    dtcs: parseDtcTable(sharedDoc),
+    faultDesc: parseFaultDescriptions(sharedDoc, modelDoc),
+    structures: parseStructures(ecuDoc, idIndex)
+  };
+}
+
+function loadOdx(protocol) {
+  if (!odxRequests[protocol]) {
+    var ecuUrl = ECU_URLS[protocol];
+    if (!ecuUrl) return Promise.reject(new Error("没有协议对应的 ODX 文件: " + protocol));
+    odxRequests[protocol] = Promise.all(
+      [fetchOdxXml(SHARED_URL), fetchOdxXml(ecuUrl)]
+    )
+      .then(function (docs) {
+        var pkg = parseOdxPackage(docs[0], docs[1], protocol);
+        return fetchOdxXml(FAULT_MODEL_URL).then(function (modelDoc) {
+          var desc = parseFaultDescriptions(docs[0], modelDoc);
+          return {
+            protocol: protocol,
+            dtcs: pkg.dtcs,
+            faultDesc: Object.keys(desc).length ? desc : pkg.faultDesc,
+            structures: pkg.structures
+          };
+        }).catch(function () { return pkg; });
+      })
+      .catch(function (error) {
+        delete odxRequests[protocol];
+        throw error;
+      });
+  }
+  return odxRequests[protocol];
+}
+
+function loadStatusRules() {
+  if (!statusRequest) {
+    statusRequest = fetch(STATUS_URL)
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status + " " + STATUS_URL);
+        return response.json();
+      })
+      .catch(function () {
+        statusRequest = null;
+        return null;
+      });
+  }
+  return statusRequest;
+}
+
+function statusRuleFor(rules, protocol) {
+  if (!rules || typeof rules !== "object") return null;
+  var table = rules.protocols && typeof rules.protocols === "object" ? rules.protocols : rules;
+  var rule = table[protocol];
+  if (!rule || typeof rule !== "object") return null;
+  if (!rule.map || typeof rule.map !== "object" || Array.isArray(rule.map)) return null;
+  return rule;
+}
+
+function statusNameFor(protocol, bytes, rules) {
+  var rule = statusRuleFor(rules, protocol);
+  if (!rule) return null;
+  var raw = readValueBytes(bytes, rule);
+  if (raw === null) return null;
+  var key = String(raw);
+  if (!Object.prototype.hasOwnProperty.call(rule.map, key)) return null;
+  var name = rule.map[key];
+  if (typeof name !== "string" || name === "") return null;
+  return name;
+}
+
+function loadIdentityRules() {
+  if (!identityRequest) {
+    identityRequest = fetch(IDENTITY_URL)
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status + " " + IDENTITY_URL);
+        return response.json();
+      })
+      .catch(function () {
+        identityRequest = null;
+        return null;
+      });
+  }
+  return identityRequest;
+}
+
+function identityRuleFor(rules, protocol) {
+  if (!rules || typeof rules !== "object") return null;
+  var table = rules.protocols && typeof rules.protocols === "object" ? rules.protocols : rules;
+  var rule = table[protocol];
+  if (!rule || typeof rule !== "object" || Array.isArray(rule)) return null;
+  return rule;
+}
+
+function identitySpecs(rule, name) {
+  var spec = rule[name];
+  if (!spec || typeof spec !== "object") return [];
+  if (Array.isArray(spec)) return spec;
+  return [spec];
+}
+
+function readIdentityValue(bytes, spec, base) {
+  if (!spec || typeof spec !== "object") return null;
+  var start = numberFromRule(spec.start);
+  var length = numberFromRule(spec.length);
+  if (start === null || length === null) return null;
+  return readValueBytes(bytes, {
+    start: start + base,
+    length: length,
+    shift: spec.shift,
+    mask: spec.mask
+  });
+}
+
+function collectIdentities(protocol, bytes, rules) {
+  var rule = identityRuleFor(rules, protocol);
+  if (!rule) return [];
+  var names = ["code", "spn", "fmi", "count"];
+  var lists = {};
+  var widest = 0;
+  var i;
+  for (i = 0; i < names.length; i++) {
+    lists[names[i]] = identitySpecs(rule, names[i]);
+    if (lists[names[i]].length > widest) widest = lists[names[i]].length;
+  }
+  if (!widest) return [];
+  var stride = rule.stride === undefined || rule.stride === null || rule.stride === "" ? null : numberFromRule(rule.stride);
+  var origin = rule.start === undefined || rule.start === null || rule.start === "" ? null : numberFromRule(rule.start);
+  if (origin === null) origin = 0;
+  var out = [];
+  var step = 0;
+  var rounds = 0;
+  while (rounds < bytes.length + 1) {
+    rounds++;
+    var produced = false;
+    var slot;
+    for (slot = 0; slot < widest; slot++) {
+      var fault = {};
+      var hasCode = false;
+      for (i = 0; i < names.length; i++) {
+        var name = names[i];
+        var spec = lists[name].length === 1 ? lists[name][0] : lists[name][slot];
+        if (!spec) continue;
+        var value = readIdentityValue(bytes, spec, origin + step);
+        if (value === null) continue;
+        produced = true;
+        if (name === "code") {
+          fault.code = String(value);
+          hasCode = true;
+        } else {
+          fault[name] = value;
+        }
+      }
+      if (hasCode) out.push(fault);
+    }
+    if (stride === null || stride <= 0) break;
+    if (!produced) break;
+    step += stride;
+  }
+  return out;
+}
+
+function loadFreezeFrameRules() {
+  if (!freezeFrameRequest) {
+    freezeFrameRequest = fetch(FREEZE_FRAME_URL)
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status + " " + FREEZE_FRAME_URL);
+        return response.json();
+      })
+      .catch(function () {
+        freezeFrameRequest = null;
+        return null;
+      });
+  }
+  return freezeFrameRequest;
+}
+
+function freezeFrameRuleFor(rules, protocol) {
+  if (!rules || typeof rules !== "object") return null;
+  var table = rules.protocols && typeof rules.protocols === "object" ? rules.protocols : rules;
+  var rule = table[protocol];
+  if (!rule || typeof rule !== "object") return null;
+  if (rule.hasFreezeFrame !== true) return null;
+  if (!Array.isArray(rule.parameters) || !rule.parameters.length) return null;
+  return rule;
+}
+
+function numberFromRule(value) {
+  if (typeof value === "number") return isFinite(value) ? value : null;
+  if (typeof value !== "string") return null;
+  var text = value.replace(/\s+/g, "");
+  if (!text) return null;
+  var parsed = Number(text);
+  if (!isFinite(parsed)) parsed = parseInt(text, 16);
+  return isFinite(parsed) ? parsed : null;
+}
+
+function readValueBytes(bytes, read) {
+  if (!read || typeof read !== "object") return null;
+  var start = numberFromRule(read.start);
+  var length = numberFromRule(read.length);
+  if (start === null || length === null) return null;
+  if (start < 0 || length <= 0 || start + length > bytes.length) return null;
+  var raw = 0;
+  var i;
+  for (i = 0; i < length; i++) {
+    var byteValue = parseInt(bytes[start + i], 16);
+    if (isNaN(byteValue)) return null;
+    raw = raw * 256 + byteValue;
+  }
+  var shift = read.shift === undefined || read.shift === null ? 0 : numberFromRule(read.shift);
+  if (shift === null || shift < 0) return null;
+  var value = shift > 0 ? Math.floor(raw / Math.pow(2, shift)) : raw;
+  if (read.mask !== undefined && read.mask !== null && read.mask !== "") {
+    var mask = numberFromRule(read.mask);
+    if (mask === null) return null;
+    value = value & mask;
+  }
+  var scale = read.scale === undefined || read.scale === null ? 1 : Number(read.scale);
+  if (!isFinite(scale)) return null;
+  return value * scale;
+}
+
+function formatFrameValue(value) {
+  if (typeof value !== "number" || !isFinite(value)) return String(value);
+  if (Math.floor(value) === value) return String(value);
+  return String(Number(value.toFixed(10)));
+}
+
+function collectFreezeFrameRows(protocol, bytes, rules) {
+  var rule = freezeFrameRuleFor(rules, protocol);
+  if (!rule) return [];
+  var rows = [];
+  var i;
+  for (i = 0; i < rule.parameters.length; i++) {
+    var param = rule.parameters[i];
+    if (!param || typeof param !== "object") continue;
+    var name = param.name === undefined || param.name === null ? "" : String(param.name);
+    if (!name) continue;
+    var first = readValueBytes(bytes, param.first);
+    var last = readValueBytes(bytes, param.last);
+    if (first === null || last === null) continue;
+    rows.push({
+      name: name,
+      unit: param.unit === undefined || param.unit === null ? "" : String(param.unit),
+      first: formatFrameValue(first),
+      last: formatFrameValue(last)
+    });
+  }
+  return rows;
+}
+
+function readIntField(bytes, field) {
+  var bitLength = field.dop.bitLength;
+  if (!bitLength || bitLength <= 0) return null;
+  var totalBits = field.bitPos + bitLength;
+  var byteCount = Math.ceil(totalBits / 8);
+  if (field.bytePos < 0 || field.bytePos + byteCount > bytes.length) return null;
+  var raw = 0;
+  var i;
+  var order = [];
+  for (i = 0; i < byteCount; i++) order.push(bytes[field.bytePos + i]);
+  if (field.dop.littleEndian) order.reverse();
+  for (i = 0; i < order.length; i++) {
+    raw = raw * 256 + parseInt(order[i], 16);
+  }
+  var shift = byteCount * 8 - totalBits;
+  var value = Math.floor(raw / Math.pow(2, shift));
+  value = value % Math.pow(2, bitLength);
+  if (field.dop.bitMask) {
+    var digits = String(field.dop.bitMask).replace(/[^0-9A-Fa-f]/g, "");
+    if (digits) value = value & parseInt(digits, 16);
+  }
+  return value;
+}
+
+function collectFaults(protocol, bytes, pkg) {
+  var result = [];
+  var structures = pkg && pkg.structures ? pkg.structures : [];
+  var i;
+  for (i = 0; i < structures.length; i++) {
+    var fields = structures[i];
+    var fieldBySemantic = {};
+    var j;
+    for (j = 0; j < fields.length; j++) fieldBySemantic[fields[j].semantic] = fields[j];
+    if (!fieldBySemantic["fault-code"]) continue;
+    var codeValue = readIntField(bytes, fieldBySemantic["fault-code"]);
+    if (codeValue === null) continue;
+    var fault = { code: String(codeValue) };
+    if (fieldBySemantic["spn"]) {
+      var spn = readIntField(bytes, fieldBySemantic["spn"]);
+      if (spn !== null) fault.spn = spn;
+    }
+    if (fieldBySemantic["fmi"]) {
+      var fmi = readIntField(bytes, fieldBySemantic["fmi"]);
+      if (fmi !== null) fault.fmi = fmi;
+    }
+    if (fieldBySemantic["count"]) {
+      var count = readIntField(bytes, fieldBySemantic["count"]);
+      if (count !== null) fault.count = count;
+    }
+    if (fieldBySemantic["status"]) {
+      var statusRaw = readIntField(bytes, fieldBySemantic["status"]);
+      if (statusRaw !== null) {
+        var values = fieldBySemantic["status"].dop.values || {};
+        var key = String(statusRaw);
+        if (Object.prototype.hasOwnProperty.call(values, key)) {
+          fault.status = values[key];
+        }
+      }
+    }
+    result.push(fault);
+  }
+  return result;
+}
+
+function describeFault(fault, table) {
+  if (!fault || fault.code === undefined || fault.code === null) return fault;
+  var key = String(fault.code);
+  var out = {};
+  var name;
+  for (name in fault) {
+    if (Object.prototype.hasOwnProperty.call(fault, name)) out[name] = fault[name];
+  }
+  out.description = Object.prototype.hasOwnProperty.call(table, key) ? table[key] : null;
+  return out;
+}
+
+function renderFaults(list, freezeRows) {
+  var lines = [];
+  var i;
+  var j;
+  for (i = 0; i < list.length; i++) {
+    var fault = list[i];
+    if (i > 0) lines.push("");
+    if (fault && fault.code !== undefined && fault.code !== null) {
+      lines.push("故障号: " + fault.code +
+        (/^[0-9]+$/.test(String(fault.code))
+          ? " (0x" + ("0000" + Number(fault.code).toString(16).toUpperCase()).slice(-4) + ")"
+          : ""));
+      if (fault.spn !== undefined && fault.spn !== null) lines.push("SPN: " + fault.spn);
+      if (fault.fmi !== undefined && fault.fmi !== null) lines.push("FMI: " + fault.fmi);
+      if (fault.count !== undefined && fault.count !== null) lines.push("发生次数: " + fault.count);
+      if (fault.status !== undefined && fault.status !== null) {
+        lines.push("状态: " + fault.status);
+      }
+      if (Object.prototype.hasOwnProperty.call(fault, "description")) {
+        lines.push("说明: " + (fault.description === null ? NO_DESCRIPTION : fault.description));
+      }
+      if (freezeRows && freezeRows.length) {
+        for (j = 0; j < freezeRows.length; j++) {
+          var row = freezeRows[j];
+          lines.push("冻结帧: 名称: " + row.name + " | 首次值: " + row.first + " | 末次值: " + row.last + " | 单位: " + row.unit);
+        }
+      }
+    } else {
+      lines.push(JSON.stringify(fault));
+    }
+  }
+  faults.textContent = lines.join("\n");
+}
+
+function selectProtocol(name) {
+  drafts[current] = frame.value;
+  current = name;
+  frame.value = drafts[current];
+  var i;
+  for (i = 0; i < protocolButtons.length; i++) {
+    protocolButtons[i].setAttribute(
+      "aria-pressed",
+      protocolButtons[i].getAttribute("data-protocol") === name ? "true" : "false"
+    );
+  }
+}
+
+function u16BE(bytes, i) {
+  if (i + 1 >= bytes.length) return null;
+  return parseInt(bytes[i], 16) * 256 + parseInt(bytes[i + 1], 16);
+}
+
+// 0x81 专有会话（ModuleID 0x5858/0x4A31）多帧解码。规则来自 simudata/cummins/20261227.txt（XTOO-11）。
+// REQ=/RES= 后 5 字节是 CAN 29 位 ID：请求 18EF00F9(TS)/18EB00F9(DT)，应答 1CECF900(TS)/1CEBF900(DT)。
+// 请求数据从 bytes[5] 起、应答数据从 bytes[6] 起（应答 [4]=F9）：TS d0=10 d1d2=总长(小端) d3=包数；DT d0=序号 d1..=净荷。
+// 请求应用 12 字节 `81 00 <a1> 00 <svc2> <a2> 01 01 00 <rec3>`（01002285=故障码列表，000084/2295=实时数据）；
+// 应答 seq1 模板 `81 00 <a1> 01 01 01 <a2>`，净荷自 seq2；a2 请求↔应答同值配对（应答不回显请求计数）。
+function decodeIsdSessions(rows) {
+  var sessions = [];
+  var reqs = {};
+  var curReq = null;
+  var curRes = null;
+  var takeReq = function (g) {
+    if (!g || !g.pkts) return;
+    var packed = "";
+    var kk;
+    for (kk = 1; kk <= g.pkts; kk++) {
+      if (!g.dt[kk]) return;
+      packed += g.dt[kk].join(" ") + " ";
+    }
+    var app = hexBytes(packed);
+    if (app.length >= 9 && app[0] === "81" && app[1] === "00" && app[3] === "00" &&
+        app.slice(4, 6).join(" ") === "02 10") {
+      reqs[app[6]] = { a1: app[2], svc: "02 10", rec: app.slice(7, 11).join(" ") };
+    }
+  };
+  var takeRes = function (g) {
+    if (!g || !g.pkts) return;
+    var packed = "";
+    var kk;
+    for (kk = 1; kk <= g.pkts; kk++) {
+      if (!g.dt[kk]) return;
+      packed += g.dt[kk].join(" ") + " ";
+    }
+    var app = hexBytes(packed);
+    if (app.length >= 9 && app[0] === "81" && app[1] === "00" &&
+        app[3] === "01" && app[4] === "01" && app[5] === "01") {
+      var body = app.slice(7);
+      while (body.length && body[body.length - 1] === "FF") body.pop();
+      sessions.push({ a1: app[2], a2: app[6], rec: app.slice(7, 9).join(" "),
+        req: reqs[app[6]] || null, body: body });
+    }
+  };
+  var i, k, row, bytes, reqLine, id, d;
+  for (i = 0; i < rows.length; i++) {
+    row = rows[i];
+    bytes = row.bytes;
+    if (bytes.length < 9 || bytes[0] !== "88") continue;
+    reqLine = row.kind === "REQ";
+    id = bytes.slice(1, 5).join("");
+    d = bytes.slice(5); // 数据域：请求 18EF00F9/18EB00F9 与应答 1CECF900/1CEBF900 都从 bytes[5] 起
+    if (reqLine) {
+      if (id === "18EF00F9" && d[0] === "10") {
+        takeReq(curReq);
+        curReq = { pkts: parseInt(d[3], 16), dt: {} };
+      } else if (id === "18EB00F9" && curReq) {
+        curReq.dt[parseInt(d[0], 16)] = d.slice(1);
+      }
+      continue;
+    }
+    if (id === "1CECF900" && d[0] === "10") {
+      takeRes(curRes);
+      curRes = { pkts: parseInt(d[3], 16), dt: {} };
+      continue;
+    }
+    if (id === "1CEBF900" && curRes) {
+      curRes.dt[parseInt(d[0], 16)] = d.slice(1);
+    }
+  }
+  takeReq(curReq);
+  takeRes(curRes);
+  return sessions;
+}
+
+function faultsFromIsdSessions(sessions) {
+  var out = [];
+  var i, j, n, code, count, status;
+  for (i = 0; i < sessions.length; i++) {
+    var list = null, param = null;
+    var rec = sessions[i].rec;
+    if (rec === "00 06") list = sessions[i];
+    else if (rec === "01 00" || rec === "42 46") param = sessions[i];
+    if (list) {
+      n = u16BE(list.body, 0);
+      if (n === null || !n || n > 20) continue;
+      for (j = 0; j < n; j++) {
+        code = u16BE(list.body, 2 + 5 * j);
+        count = u16BE(list.body, 4 + 5 * j);
+        status = list.body[6 + 5 * j];
+        if (code === null || count === null || status === undefined || code === 0 || code === 0xFFFF) continue;
+        out.push({
+          code: String(code),
+          codeHex: "0x" + ("0000" + code.toString(16).toUpperCase()).slice(-4),
+          spn: code,
+          count: count,
+          status: parseInt(status, 16) === 1 ? "当前" : "历史",
+          record: rec
+        });
+      }
+    }
+    if (param) {
+      var val = param.body.slice(0, 8).join(" ").replace(/( FF)+$/, "");
+      out.push({ code: null, paramRecord: rec, paramValue: val });
+    }
+  }
+  return out;
+}
+
+function renderIsd(list) {
+  var lines = [];
+  var i;
+  for (i = 0; i < list.length; i++) {
+    var f = list[i];
+    if (i > 0) lines.push("");
+    if (f.code !== null && f.code !== undefined) {
+      lines.push("故障号: " + f.code + " (" + f.codeHex + ")");
+      lines.push("发生次数: " + f.count);
+      lines.push("状态: " + f.status);
+      lines.push("来源: 0x81 读码会话 记录 " + f.record);
+    } else if (f.paramRecord !== undefined) {
+      lines.push("参数记录 " + f.paramRecord + " = " + f.paramValue + "（实时数据，非故障码）");
+    } else {
+      lines.push(JSON.stringify(f));
+    }
+  }
+  return lines.join("\n");
+}
+
+function pgnOfId(idBytes) {
+  var id = parseInt(idBytes.join(""), 16);
+  var pf = (id >>> 16) & 255;
+  var ps = (id >>> 8) & 255;
+  if (pf < 240) return pf * 256;
+  return pf * 256 + ps;
+}
+
+function codesFromRes(bytes) {
+  if (bytes.length < 7) return [];
+  var pgn = pgnOfId(bytes.slice(1, 5));
+  if (pgn !== 0xFECA && pgn !== 0xFECB) return [];
+  var data = bytes.slice(5);
+  var codes = [];
+  var i = 2;
+  while (i + 4 <= data.length) {
+    var a = parseInt(data[i], 16);
+    var b = parseInt(data[i + 1], 16);
+    var c = parseInt(data[i + 2], 16);
+    var d = parseInt(data[i + 3], 16);
+    if ((a & b & c & d) === 255) break;
+    var spn = a + (b * 256) + ((c & 0xE0) * 2048);
+    addFaultCode(codes, spn);
+    i += 4;
+  }
+  return codes;
+}
+
+function showResult(name) {
+  var i;
+  for (i = 0; i < resultButtons.length; i++) {
+    resultButtons[i].setAttribute(
+      "aria-pressed",
+      resultButtons[i].getAttribute("data-result") === name ? "true" : "false"
+    );
+  }
+  ecuOut.hidden = name !== "ecu";
+  faults.hidden = name !== "dtc";
+}
+
+function printFrame() {
+  var raw = frame.value;
+  drafts[current] = raw;
+  var protocol = current;
+  var bytes = hexBytes(raw);
+  if (protocol === "ISD") {
+    var simu = parseSimuLines(raw);
+    if (simu.error) { faults.textContent = simu.error; return; }
+    var isdSessions = decodeIsdSessions(simu.rows);
+    var isdFaults = faultsFromIsdSessions(isdSessions);
+    if (!isdFaults.length) faults.textContent = "报文里没有 0x81 读码会话（REQ/RES 需成对贴入，请求记录 01002285）。";
+    else renderFaults(isdFaults.filter(function (f) { return f.code !== null && f.code !== undefined; }), []);
+    loadOdx("J1939").then(function (pkg) {
+      var desc = pkg && pkg.faultDesc;
+      var j;
+      for (j = 0; j < isdFaults.length; j++) {
+        if (desc && desc[isdFaults[j].code]) {
+          isdFaults[j].description = desc[isdFaults[j].code];
+          isdFaults[j].descriptionSource = "odx/shared/MyCummins_SD.odx-d faults-code-model";
+        }
+      }
+      renderFaults(isdFaults.filter(function (f) { return f.code !== null && f.code !== undefined; }), []);
+    }).catch(function () {});
+    return;
+  }
+  loadOdx(protocol).then(function (pkg) {
+    return Promise.all([loadFreezeFrameRules(), loadStatusRules(), loadIdentityRules()]).then(function (loadedRules) {
+      return { pkg: pkg, rules: loadedRules[0], statusRules: loadedRules[1], identityRules: loadedRules[2] };
+    });
+  }).then(function (loaded) {
+    var identities = collectIdentities(protocol, bytes, loaded.identityRules);
+    var statusName = identities.length ? statusNameFor(protocol, bytes, loaded.statusRules) : null;
+    var list = [];
+    var i;
+    for (i = 0; i < identities.length; i++) {
+      var fault = identities[i];
+      if (statusName !== null) {
+        var named = {};
+        var field;
+        for (field in fault) {
+          if (Object.prototype.hasOwnProperty.call(fault, field)) named[field] = fault[field];
+        }
+        named.status = statusName;
+        fault = named;
+      }
+      list.push(fault);
+    }
+    var freezeRows = identities.length ? collectFreezeFrameRows(protocol, bytes, loaded.rules) : [];
+    renderFaults(list, freezeRows);
+  }).catch(function (error) {
+    faults.textContent = "ODX 加载失败: " + error.message;
+  });
+}
+
+function restoreDefault() {
+  drafts[current] = DEFAULTS[current];
+  frame.value = drafts[current];
+}
+
+var b;
+for (b = 0; b < protocolButtons.length; b++) {
+  protocolButtons[b].addEventListener("click", function (event) {
+    selectProtocol(event.currentTarget.getAttribute("data-protocol"));
+  });
+}
+document.getElementById("print").addEventListener("click", printFrame);
+document.getElementById("restore").addEventListener("click", restoreDefault);
+for (b = 0; b < resultButtons.length; b++) {
+  resultButtons[b].addEventListener("click", function (event) {
+    showResult(event.currentTarget.getAttribute("data-result"));
+  });
+}
+selectProtocol("ISD");
+showResult("dtc");
+printFrame();
+
+var insiteOut = document.getElementById("insite-out");
+
+function insiteLines(status) {
+  var lines = [];
+  lines.push("DLL: " + status.dll);
+  lines.push("安装目录: " + status.insite_dir);
+  lines.push("复制 DLL: " + (status.copied ? "是" : "否"));
+  lines.push("故障表: " + status.fault_tables);
+  var i;
+  var dbs = status.databases || [];
+  for (i = 0; i < dbs.length; i++) {
+    var db = dbs[i];
+    lines.push(db.name + ": " + (db.open ? "已打开" : "打不开") + (db.sample ? " " + db.sample : "") + (db.via ? " 经由 " + db.via : "") + (db.error ? " (" + db.error + ")" : "") + (db.failed_call ? " 另一路: " + db.failed_call : ""));
+  }
+  var plugins = status.plugins || [];
+  for (i = 0; i < plugins.length; i++) {
+    var call = plugins[i];
+    lines.push(call.dll + " " + (call.clsid || "") + " DllGetClassObject=" + call.DllGetClassObject + " CreateInstance=" + call.CreateInstance + (call.note ? " " + call.note : ""));
+  }
+  return lines;
+}
+
+function addFaultCode(codes, value) {
+  if (value === null || value === undefined) return;
+  var text = String(value);
+  if (!/^[0-9]+$/.test(text)) return;
+  if (codes.indexOf(text) < 0) codes.push(text);
+}
+
+function parseSimuLines(text) {
+  var lines = String(text).split(/\r?\n/);
+  var rows = [];
+  var i;
+  for (i = 0; i < lines.length; i++) {
+    var line = lines[i].replace(/^\s+/, "").replace(/\s+$/, "");
+    if (!line || line.indexOf("//") === 0) continue;
+    if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3} /.test(line)) line = line.replace(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3} /, "");
+    var matched = /^(REQ|RES)=(.*)$/i.exec(line);
+    if (!matched) return { error: "第 " + (i + 1) + " 行不是 REQ= 或 RES= 开头" };
+    var parts = matched[2].replace(/^\s+/, "").replace(/\s+$/, "").split(/\s+/);
+    var bytes = [];
+    var j;
+    if (!parts[0]) return { error: "第 " + (i + 1) + " 行没有字节" };
+    for (j = 0; j < parts.length; j++) {
+      if (!/^[0-9A-Fa-f]{2}$/.test(parts[j])) {
+        return { error: "第 " + (i + 1) + " 行的字节要用空格分开的两位十六进制" };
+      }
+      bytes.push(parts[j].toUpperCase());
+    }
+    rows.push({ kind: matched[1].toUpperCase(), bytes: bytes });
+  }
+  return { rows: rows };
+}
+
+function renderInsiteBody(code, body) {
+  var lines = [];
+  lines.push("报文取出的故障码: " + code);
+  lines.push("DLL: " + body.dll);
+  var rows = body.rows || [];
+  if (!rows.length) lines.push("库里没有这一条");
+  var i;
+  for (i = 0; i < rows.length; i++) {
+    var row = rows[i];
+    if (i > 0) lines.push("");
+    lines.push("表: " + row.table);
+    lines.push("ResourceID: " + row.ResourceID);
+    lines.push("SPN: " + row.SuspectParameterName);
+    lines.push("FMI: " + row.FailureModeIndicator);
+    lines.push("FMI2: " + row.FailureModeIndicator2);
+    lines.push("PID: " + row.ParameterIdentifier);
+    lines.push("SID: " + row.SourceIdentifier);
+    lines.push("Lamp: " + row.Lamp);
+    lines.push("说明: " + (row.description || "没有说明"));
+  }
+  if (body.error) lines.push("错误: " + body.error);
+  return lines;
+}
+
+function readInsite() {
+  var parsed = parseSimuLines(frame.value);
+  if (parsed.error) {
+    insiteOut.textContent = parsed.error;
+    return;
+  }
+  var codes = [];
+  var i;
+  var isdList = faultsFromIsdSessions(decodeIsdSessions(parsed.rows));
+  for (i = 0; i < isdList.length; i++) {
+    if (isdList[i].code !== null && isdList[i].code !== undefined) addFaultCode(codes, isdList[i].code);
+  }
+  for (i = 0; i < parsed.rows.length; i++) {
+    if (parsed.rows[i].kind !== "RES") continue;
+    var found = codesFromRes(parsed.rows[i].bytes);
+    var j;
+    for (j = 0; j < found.length; j++) addFaultCode(codes, found[j]);
+  }
+  if (!codes.length) {
+    insiteOut.textContent = "RES 里没有取出故障码编号。";
+    return;
+  }
+  if (frame.value === DEFAULTS.ISD) { selectProtocol("ISD"); printFrame(); }
+  insiteOut.textContent = "正在从 RES 取故障码…";
+  Promise.all(codes.map(function (code) {
+    return fetch("/api/insite/fault?code=" + code).then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    }).then(function (body) {
+      return renderInsiteBody(code, body);
+    });
+  })).then(function (blocks) {
+    if (!blocks) return;
+    var lines = [];
+    var i;
+    var j;
+    for (i = 0; i < blocks.length; i++) {
+      if (i > 0) lines.push("");
+      for (j = 0; j < blocks[i].length; j++) lines.push(blocks[i][j]);
+    }
+    insiteOut.textContent = lines.join("\n");
+  }).catch(function (error) {
+    insiteOut.textContent = "没读到。请再点一次桌面上的「打开 MyCummins」。\n" + error.message;
+  });
+}
+
+document.getElementById("insite-read").addEventListener("click", readInsite);
+document.getElementById("insite-copy").addEventListener("click", function () {
+  var text = insiteOut.textContent;
+  var button = document.getElementById("insite-copy");
+  var done = function () { button.textContent = "已复制"; };
+  var fallback = function () {
+    var area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    button.textContent = ok ? "已复制" : "复制失败";
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else {
+    fallback();
+  }
+});
+fetch("/api/insite/status")
+  .then(function (response) {
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return response.json();
+  })
+  .then(function (status) {
+    insiteOut.textContent = insiteLines(status).join("\n");
+  })
+  .catch(function () {});
+</script>
+</body>
+</html>

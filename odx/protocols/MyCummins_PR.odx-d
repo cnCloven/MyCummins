@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-pr" OID="id-mm-container-pr">
+    <SHORT-NAME>MyCummins_PR</SHORT-NAME>
+    <LONG-NAME>MyCummins Protocol Layers</LONG-NAME>
+    <PROTOCOLS>
+      <PROTOCOL ID="id-mm-pr-j1939" OID="id-mm-pr-j1939">
+        <SHORT-NAME>PR_J1939</SHORT-NAME>
+        <LONG-NAME>J1939</LONG-NAME>
+        <DESC>
+          <p>Intelect/INSITE_DataPack/Metadata.db:ParameterToProtocol[DetectType=135].Protocol=J1939</p>
+        </DESC>
+        <COMPARAM-SPEC-REF DOCREF="CPS_UNSPECIFIED" DOCTYPE="COMPARAM-SPEC" ID-REF="id-mm-cps-unspecified"/>
+      </PROTOCOL>
+      <PROTOCOL ID="id-mm-pr-uds" OID="id-mm-pr-uds">
+        <SHORT-NAME>PR_UDS</SHORT-NAME>
+        <LONG-NAME>UDS</LONG-NAME>
+        <DESC>
+          <p>Intelect/INSITE_DataPack/Metadata.db:ParameterToProtocol[DetectType=135].Protocol=UDS</p>
+        </DESC>
+        <COMPARAM-SPEC-REF DOCREF="CPS_UNSPECIFIED" DOCTYPE="COMPARAM-SPEC" ID-REF="id-mm-cps-unspecified"/>
+      </PROTOCOL>
+      <PROTOCOL ID="id-mm-pr-clipforcvn" OID="id-mm-pr-clipforcvn">
+        <SHORT-NAME>PR_CLIPFORCVN</SHORT-NAME>
+        <LONG-NAME>CLIPFORCVN</LONG-NAME>
+        <DESC>
+          <p>Intelect/INSITE_DataPack/Metadata.db:ParameterToProtocol[DetectType=135].Protocol=CLIPFORCVN</p>
+        </DESC>
+        <COMPARAM-SPEC-REF DOCREF="CPS_UNSPECIFIED" DOCTYPE="COMPARAM-SPEC" ID-REF="id-mm-cps-unspecified"/>
+      </PROTOCOL>
+      <PROTOCOL ID="id-mm-pr-cpp" OID="id-mm-pr-cpp">
+        <SHORT-NAME>PR_CPP</SHORT-NAME>
+        <LONG-NAME>CPP</LONG-NAME>
+        <DESC>
+          <p>Intelect/INSITE_DataPack/Metadata.db:ParameterToProtocol[DetectType=200].Protocol=CPP</p>
+        </DESC>
+        <COMPARAM-SPEC-REF DOCREF="CPS_UNSPECIFIED" DOCTYPE="COMPARAM-SPEC" ID-REF="id-mm-cps-unspecified"/>
+      </PROTOCOL>
+    </PROTOCOLS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

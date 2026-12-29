@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm552_left_cm552_right" OID="id-mm-container-cm552_left_cm552_right">
+    <SHORT-NAME>ECU_CM552_Left_CM552_Right</SHORT-NAME>
+    <LONG-NAME>CM552 Left CM552 Right</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm552_left_cm552_right-bv" OID="id-mm-ecu-cm552_left_cm552_right-bv">
+        <SHORT-NAME>ECU_CM552_Left_CM552_Right</SHORT-NAME>
+        <LONG-NAME>CM552 Left CM552 Right</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM552 Left CM552 Right. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g0" xsi:type="ECU-SHARED-DATA-REF"/>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g130" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm552_left_cm552_right-mt-130" OID="id-mm-ecu-cm552_left_cm552_right-mt-130">
+        <SHORT-NAME>ECU_CM552_Left_CM552_Right_MT_130</SHORT-NAME>
+        <LONG-NAME>CM552 Left CM552 Right module 130</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM552_Left_CM552_Right" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm552_left_cm552_right-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm552_left_cm552_right-mt-131" OID="id-mm-ecu-cm552_left_cm552_right-mt-131">
+        <SHORT-NAME>ECU_CM552_Left_CM552_Right_MT_131</SHORT-NAME>
+        <LONG-NAME>CM552 Left CM552 Right module 131</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM552_Left_CM552_Right" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm552_left_cm552_right-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm552_left_cm552_right-mt-490" OID="id-mm-ecu-cm552_left_cm552_right-mt-490">
+        <SHORT-NAME>ECU_CM552_Left_CM552_Right_MT_490</SHORT-NAME>
+        <LONG-NAME>CM552 Left CM552 Right module 490</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM552_Left_CM552_Right" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm552_left_cm552_right-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

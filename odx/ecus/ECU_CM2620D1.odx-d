@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2620d1" OID="id-mm-container-cm2620d1">
+    <SHORT-NAME>ECU_CM2620D1</SHORT-NAME>
+    <LONG-NAME>CM2620D1</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2620d1-bv" OID="id-mm-ecu-cm2620d1-bv">
+        <SHORT-NAME>ECU_CM2620D1</SHORT-NAME>
+        <LONG-NAME>CM2620D1</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2620D1. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620d1-mt-1454" OID="id-mm-ecu-cm2620d1-mt-1454">
+        <SHORT-NAME>ECU_CM2620D1_MT_1454</SHORT-NAME>
+        <LONG-NAME>CM2620D1 module 1454</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620D1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620d1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620d1-mt-1564" OID="id-mm-ecu-cm2620d1-mt-1564">
+        <SHORT-NAME>ECU_CM2620D1_MT_1564</SHORT-NAME>
+        <LONG-NAME>CM2620D1 module 1564</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620D1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620d1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620d1-mt-1565" OID="id-mm-ecu-cm2620d1-mt-1565">
+        <SHORT-NAME>ECU_CM2620D1_MT_1565</SHORT-NAME>
+        <LONG-NAME>CM2620D1 module 1565</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620D1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620d1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620d1-mt-1566" OID="id-mm-ecu-cm2620d1-mt-1566">
+        <SHORT-NAME>ECU_CM2620D1_MT_1566</SHORT-NAME>
+        <LONG-NAME>CM2620D1 module 1566</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620D1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620d1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620d1-mt-1567" OID="id-mm-ecu-cm2620d1-mt-1567">
+        <SHORT-NAME>ECU_CM2620D1_MT_1567</SHORT-NAME>
+        <LONG-NAME>CM2620D1 module 1567</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620D1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620d1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620d1-mt-1568" OID="id-mm-ecu-cm2620d1-mt-1568">
+        <SHORT-NAME>ECU_CM2620D1_MT_1568</SHORT-NAME>
+        <LONG-NAME>CM2620D1 module 1568</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620D1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620d1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620d1-mt-1569" OID="id-mm-ecu-cm2620d1-mt-1569">
+        <SHORT-NAME>ECU_CM2620D1_MT_1569</SHORT-NAME>
+        <LONG-NAME>CM2620D1 module 1569</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620D1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620d1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620d1-mt-1570" OID="id-mm-ecu-cm2620d1-mt-1570">
+        <SHORT-NAME>ECU_CM2620D1_MT_1570</SHORT-NAME>
+        <LONG-NAME>CM2620D1 module 1570</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620D1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620d1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620d1-mt-1571" OID="id-mm-ecu-cm2620d1-mt-1571">
+        <SHORT-NAME>ECU_CM2620D1_MT_1571</SHORT-NAME>
+        <LONG-NAME>CM2620D1 module 1571</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620D1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620d1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620d1-mt-1572" OID="id-mm-ecu-cm2620d1-mt-1572">
+        <SHORT-NAME>ECU_CM2620D1_MT_1572</SHORT-NAME>
+        <LONG-NAME>CM2620D1 module 1572</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620D1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620d1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620d1-mt-1603" OID="id-mm-ecu-cm2620d1-mt-1603">
+        <SHORT-NAME>ECU_CM2620D1_MT_1603</SHORT-NAME>
+        <LONG-NAME>CM2620D1 module 1603</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620D1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620d1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620d1-mt-1722" OID="id-mm-ecu-cm2620d1-mt-1722">
+        <SHORT-NAME>ECU_CM2620D1_MT_1722</SHORT-NAME>
+        <LONG-NAME>CM2620D1 module 1722</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620D1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620d1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

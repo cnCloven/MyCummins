@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm570" OID="id-mm-container-cm570">
+    <SHORT-NAME>ECU_CM570</SHORT-NAME>
+    <LONG-NAME>CM570</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm570-bv" OID="id-mm-ecu-cm570-bv">
+        <SHORT-NAME>ECU_CM570</SHORT-NAME>
+        <LONG-NAME>CM570</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM570. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g39" xsi:type="ECU-SHARED-DATA-REF"/>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g59" xsi:type="ECU-SHARED-DATA-REF"/>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g71" xsi:type="ECU-SHARED-DATA-REF"/>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g75" xsi:type="ECU-SHARED-DATA-REF"/>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g76" xsi:type="ECU-SHARED-DATA-REF"/>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g90" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm570-mt-0" OID="id-mm-ecu-cm570-mt-0">
+        <SHORT-NAME>ECU_CM570_MT_0</SHORT-NAME>
+        <LONG-NAME>CM570 module 0</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM570" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm570-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm570-mt-39" OID="id-mm-ecu-cm570-mt-39">
+        <SHORT-NAME>ECU_CM570_MT_39</SHORT-NAME>
+        <LONG-NAME>CM570 module 39</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM570" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm570-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm570-mt-59" OID="id-mm-ecu-cm570-mt-59">
+        <SHORT-NAME>ECU_CM570_MT_59</SHORT-NAME>
+        <LONG-NAME>CM570 module 59</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM570" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm570-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm570-mt-71" OID="id-mm-ecu-cm570-mt-71">
+        <SHORT-NAME>ECU_CM570_MT_71</SHORT-NAME>
+        <LONG-NAME>CM570 module 71</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM570" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm570-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm570-mt-75" OID="id-mm-ecu-cm570-mt-75">
+        <SHORT-NAME>ECU_CM570_MT_75</SHORT-NAME>
+        <LONG-NAME>CM570 module 75</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM570" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm570-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm570-mt-76" OID="id-mm-ecu-cm570-mt-76">
+        <SHORT-NAME>ECU_CM570_MT_76</SHORT-NAME>
+        <LONG-NAME>CM570 module 76</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM570" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm570-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm570-mt-90" OID="id-mm-ecu-cm570-mt-90">
+        <SHORT-NAME>ECU_CM570_MT_90</SHORT-NAME>
+        <LONG-NAME>CM570 module 90</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM570" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm570-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm570-mt-95" OID="id-mm-ecu-cm570-mt-95">
+        <SHORT-NAME>ECU_CM570_MT_95</SHORT-NAME>
+        <LONG-NAME>CM570 module 95</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM570" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm570-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm570-mt-110" OID="id-mm-ecu-cm570-mt-110">
+        <SHORT-NAME>ECU_CM570_MT_110</SHORT-NAME>
+        <LONG-NAME>CM570 module 110</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM570" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm570-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2850" OID="id-mm-container-cm2850">
+    <SHORT-NAME>ECU_CM2850</SHORT-NAME>
+    <LONG-NAME>CM2850</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2850-bv" OID="id-mm-ecu-cm2850-bv">
+        <SHORT-NAME>ECU_CM2850</SHORT-NAME>
+        <LONG-NAME>CM2850</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2850. Confirmed protocol CPP. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_PR" DOCTYPE="CONTAINER" ID-REF="id-mm-pr-cpp" xsi:type="PROTOCOL-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2850-mt-1201" OID="id-mm-ecu-cm2850-mt-1201">
+        <SHORT-NAME>ECU_CM2850_MT_1201</SHORT-NAME>
+        <LONG-NAME>CM2850 module 1201</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2850" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2850-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

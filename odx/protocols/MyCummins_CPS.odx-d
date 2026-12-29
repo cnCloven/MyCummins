@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <COMPARAM-SPEC ID="id-mm-cps-unspecified" OID="id-mm-cps-unspecified">
+    <SHORT-NAME>CPS_UNSPECIFIED</SHORT-NAME>
+    <LONG-NAME>Unspecified communication parameters</LONG-NAME>
+    <DESC>
+      <p>ODX PROTOCOL requires a COMPARAM-SPEC-REF. Metadata.db ParameterToProtocol does not provide baud, pins, or COMPARAM values, so this spec is intentionally empty.</p>
+    </DESC>
+  </COMPARAM-SPEC>
+</ODX>

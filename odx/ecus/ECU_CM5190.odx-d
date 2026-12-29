@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm5190" OID="id-mm-container-cm5190">
+    <SHORT-NAME>ECU_CM5190</SHORT-NAME>
+    <LONG-NAME>CM5190</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm5190-bv" OID="id-mm-ecu-cm5190-bv">
+        <SHORT-NAME>ECU_CM5190</SHORT-NAME>
+        <LONG-NAME>CM5190</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM5190. Confirmed protocol CPP. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_PR" DOCTYPE="CONTAINER" ID-REF="id-mm-pr-cpp" xsi:type="PROTOCOL-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm5190-mt-1065" OID="id-mm-ecu-cm5190-mt-1065">
+        <SHORT-NAME>ECU_CM5190_MT_1065</SHORT-NAME>
+        <LONG-NAME>CM5190 module 1065</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM5190" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm5190-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

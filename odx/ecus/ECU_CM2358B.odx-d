@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2358b" OID="id-mm-container-cm2358b">
+    <SHORT-NAME>ECU_CM2358B</SHORT-NAME>
+    <LONG-NAME>CM2358B</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2358b-bv" OID="id-mm-ecu-cm2358b-bv">
+        <SHORT-NAME>ECU_CM2358B</SHORT-NAME>
+        <LONG-NAME>CM2358B</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2358B. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2358b-mt-1182" OID="id-mm-ecu-cm2358b-mt-1182">
+        <SHORT-NAME>ECU_CM2358B_MT_1182</SHORT-NAME>
+        <LONG-NAME>CM2358B module 1182</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2358B" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2358b-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2358b-mt-1195" OID="id-mm-ecu-cm2358b-mt-1195">
+        <SHORT-NAME>ECU_CM2358B_MT_1195</SHORT-NAME>
+        <LONG-NAME>CM2358B module 1195</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2358B" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2358b-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2358b-mt-1196" OID="id-mm-ecu-cm2358b-mt-1196">
+        <SHORT-NAME>ECU_CM2358B_MT_1196</SHORT-NAME>
+        <LONG-NAME>CM2358B module 1196</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2358B" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2358b-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2358b-mt-1685" OID="id-mm-ecu-cm2358b-mt-1685">
+        <SHORT-NAME>ECU_CM2358B_MT_1685</SHORT-NAME>
+        <LONG-NAME>CM2358B module 1685</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2358B" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2358b-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2358b-mt-1828" OID="id-mm-ecu-cm2358b-mt-1828">
+        <SHORT-NAME>ECU_CM2358B_MT_1828</SHORT-NAME>
+        <LONG-NAME>CM2358B module 1828</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2358B" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2358b-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2358b-mt-1829" OID="id-mm-ecu-cm2358b-mt-1829">
+        <SHORT-NAME>ECU_CM2358B_MT_1829</SHORT-NAME>
+        <LONG-NAME>CM2358B module 1829</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2358B" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2358b-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

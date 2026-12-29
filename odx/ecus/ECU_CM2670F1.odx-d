@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2670f1" OID="id-mm-container-cm2670f1">
+    <SHORT-NAME>ECU_CM2670F1</SHORT-NAME>
+    <LONG-NAME>CM2670F1</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2670f1-bv" OID="id-mm-ecu-cm2670f1-bv">
+        <SHORT-NAME>ECU_CM2670F1</SHORT-NAME>
+        <LONG-NAME>CM2670F1</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2670F1. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670f1-mt-1459" OID="id-mm-ecu-cm2670f1-mt-1459">
+        <SHORT-NAME>ECU_CM2670F1_MT_1459</SHORT-NAME>
+        <LONG-NAME>CM2670F1 module 1459</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670F1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670f1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670f1-mt-1597" OID="id-mm-ecu-cm2670f1-mt-1597">
+        <SHORT-NAME>ECU_CM2670F1_MT_1597</SHORT-NAME>
+        <LONG-NAME>CM2670F1 module 1597</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670F1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670f1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670f1-mt-1640" OID="id-mm-ecu-cm2670f1-mt-1640">
+        <SHORT-NAME>ECU_CM2670F1_MT_1640</SHORT-NAME>
+        <LONG-NAME>CM2670F1 module 1640</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670F1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670f1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670f1-mt-1683" OID="id-mm-ecu-cm2670f1-mt-1683">
+        <SHORT-NAME>ECU_CM2670F1_MT_1683</SHORT-NAME>
+        <LONG-NAME>CM2670F1 module 1683</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670F1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670f1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670f1-mt-1762" OID="id-mm-ecu-cm2670f1-mt-1762">
+        <SHORT-NAME>ECU_CM2670F1_MT_1762</SHORT-NAME>
+        <LONG-NAME>CM2670F1 module 1762</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670F1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670f1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670f1-mt-1776" OID="id-mm-ecu-cm2670f1-mt-1776">
+        <SHORT-NAME>ECU_CM2670F1_MT_1776</SHORT-NAME>
+        <LONG-NAME>CM2670F1 module 1776</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670F1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670f1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670f1-mt-1833" OID="id-mm-ecu-cm2670f1-mt-1833">
+        <SHORT-NAME>ECU_CM2670F1_MT_1833</SHORT-NAME>
+        <LONG-NAME>CM2670F1 module 1833</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670F1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670f1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670f1-mt-1902" OID="id-mm-ecu-cm2670f1-mt-1902">
+        <SHORT-NAME>ECU_CM2670F1_MT_1902</SHORT-NAME>
+        <LONG-NAME>CM2670F1 module 1902</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670F1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670f1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

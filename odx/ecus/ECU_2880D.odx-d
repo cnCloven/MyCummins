@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-2880d" OID="id-mm-container-2880d">
+    <SHORT-NAME>ECU_2880D</SHORT-NAME>
+    <LONG-NAME>2880D</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-2880d-bv" OID="id-mm-ecu-2880d-bv">
+        <SHORT-NAME>ECU_2880D</SHORT-NAME>
+        <LONG-NAME>2880D</LONG-NAME>
+        <DESC>
+          <p>ECU base variant 2880D. Confirmed protocol CPP. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+          <PARENT-REF DOCREF="MyCummins_PR" DOCTYPE="CONTAINER" ID-REF="id-mm-pr-cpp" xsi:type="PROTOCOL-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-2880d-mt-1031" OID="id-mm-ecu-2880d-mt-1031">
+        <SHORT-NAME>ECU_2880D_MT_1031</SHORT-NAME>
+        <LONG-NAME>2880D module 1031</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_2880D" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-2880d-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

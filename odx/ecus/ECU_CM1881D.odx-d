@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm1881d" OID="id-mm-container-cm1881d">
+    <SHORT-NAME>ECU_CM1881D</SHORT-NAME>
+    <LONG-NAME>CM1881D</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm1881d-bv" OID="id-mm-ecu-cm1881d-bv">
+        <SHORT-NAME>ECU_CM1881D</SHORT-NAME>
+        <LONG-NAME>CM1881D</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM1881D. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm1881d-mt-1355" OID="id-mm-ecu-cm1881d-mt-1355">
+        <SHORT-NAME>ECU_CM1881D_MT_1355</SHORT-NAME>
+        <LONG-NAME>CM1881D module 1355</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM1881D" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm1881d-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm1881d-mt-1675" OID="id-mm-ecu-cm1881d-mt-1675">
+        <SHORT-NAME>ECU_CM1881D_MT_1675</SHORT-NAME>
+        <LONG-NAME>CM1881D module 1675</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM1881D" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm1881d-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-ecm_b" OID="id-mm-container-ecm_b">
+    <SHORT-NAME>ECU_ECM_B</SHORT-NAME>
+    <LONG-NAME>ECM-B</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-ecm_b-bv" OID="id-mm-ecu-ecm_b-bv">
+        <SHORT-NAME>ECU_ECM_B</SHORT-NAME>
+        <LONG-NAME>ECM-B</LONG-NAME>
+        <DESC>
+          <p>ECU base variant ECM-B. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g4" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-ecm_b-mt-0" OID="id-mm-ecu-ecm_b-mt-0">
+        <SHORT-NAME>ECU_ECM_B_MT_0</SHORT-NAME>
+        <LONG-NAME>ECM-B module 0</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_ECM_B" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ecm_b-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ecm_b-mt-1" OID="id-mm-ecu-ecm_b-mt-1">
+        <SHORT-NAME>ECU_ECM_B_MT_1</SHORT-NAME>
+        <LONG-NAME>ECM-B module 1</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_ECM_B" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ecm_b-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ecm_b-mt-2" OID="id-mm-ecu-ecm_b-mt-2">
+        <SHORT-NAME>ECU_ECM_B_MT_2</SHORT-NAME>
+        <LONG-NAME>ECM-B module 2</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_ECM_B" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ecm_b-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ecm_b-mt-3" OID="id-mm-ecu-ecm_b-mt-3">
+        <SHORT-NAME>ECU_ECM_B_MT_3</SHORT-NAME>
+        <LONG-NAME>ECM-B module 3</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_ECM_B" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ecm_b-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-ecm_b-mt-4" OID="id-mm-ecu-ecm_b-mt-4">
+        <SHORT-NAME>ECU_ECM_B_MT_4</SHORT-NAME>
+        <LONG-NAME>ECM-B module 4</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_ECM_B" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-ecm_b-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2220c" OID="id-mm-container-cm2220c">
+    <SHORT-NAME>ECU_CM2220C</SHORT-NAME>
+    <LONG-NAME>CM2220C</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2220c-bv" OID="id-mm-ecu-cm2220c-bv">
+        <SHORT-NAME>ECU_CM2220C</SHORT-NAME>
+        <LONG-NAME>CM2220C</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2220C. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2220c-mt-850" OID="id-mm-ecu-cm2220c-mt-850">
+        <SHORT-NAME>ECU_CM2220C_MT_850</SHORT-NAME>
+        <LONG-NAME>CM2220C module 850</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2220C" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2220c-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2220c-mt-1129" OID="id-mm-ecu-cm2220c-mt-1129">
+        <SHORT-NAME>ECU_CM2220C_MT_1129</SHORT-NAME>
+        <LONG-NAME>CM2220C module 1129</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2220C" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2220c-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2220c-mt-1205" OID="id-mm-ecu-cm2220c-mt-1205">
+        <SHORT-NAME>ECU_CM2220C_MT_1205</SHORT-NAME>
+        <LONG-NAME>CM2220C module 1205</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2220C" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2220c-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2220c-mt-1206" OID="id-mm-ecu-cm2220c-mt-1206">
+        <SHORT-NAME>ECU_CM2220C_MT_1206</SHORT-NAME>
+        <LONG-NAME>CM2220C module 1206</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2220C" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2220c-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2220c-mt-1547" OID="id-mm-ecu-cm2220c-mt-1547">
+        <SHORT-NAME>ECU_CM2220C_MT_1547</SHORT-NAME>
+        <LONG-NAME>CM2220C module 1547</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2220C" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2220c-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2220c-mt-1666" OID="id-mm-ecu-cm2220c-mt-1666">
+        <SHORT-NAME>ECU_CM2220C_MT_1666</SHORT-NAME>
+        <LONG-NAME>CM2220C module 1666</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2220C" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2220c-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2220c-mt-1837" OID="id-mm-ecu-cm2220c-mt-1837">
+        <SHORT-NAME>ECU_CM2220C_MT_1837</SHORT-NAME>
+        <LONG-NAME>CM2220C module 1837</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2220C" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2220c-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

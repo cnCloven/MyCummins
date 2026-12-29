@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2620a" OID="id-mm-container-cm2620a">
+    <SHORT-NAME>ECU_CM2620A</SHORT-NAME>
+    <LONG-NAME>CM2620A</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2620a-bv" OID="id-mm-ecu-cm2620a-bv">
+        <SHORT-NAME>ECU_CM2620A</SHORT-NAME>
+        <LONG-NAME>CM2620A</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2620A. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620a-mt-1245" OID="id-mm-ecu-cm2620a-mt-1245">
+        <SHORT-NAME>ECU_CM2620A_MT_1245</SHORT-NAME>
+        <LONG-NAME>CM2620A module 1245</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620A" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620a-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2620a-mt-1775" OID="id-mm-ecu-cm2620a-mt-1775">
+        <SHORT-NAME>ECU_CM2620A_MT_1775</SHORT-NAME>
+        <LONG-NAME>CM2620A module 1775</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2620A" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2620a-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

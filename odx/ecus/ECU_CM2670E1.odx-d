@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2670e1" OID="id-mm-container-cm2670e1">
+    <SHORT-NAME>ECU_CM2670E1</SHORT-NAME>
+    <LONG-NAME>CM2670E1</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2670e1-bv" OID="id-mm-ecu-cm2670e1-bv">
+        <SHORT-NAME>ECU_CM2670E1</SHORT-NAME>
+        <LONG-NAME>CM2670E1</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2670E1. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1458" OID="id-mm-ecu-cm2670e1-mt-1458">
+        <SHORT-NAME>ECU_CM2670E1_MT_1458</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1458</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1591" OID="id-mm-ecu-cm2670e1-mt-1591">
+        <SHORT-NAME>ECU_CM2670E1_MT_1591</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1591</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1593" OID="id-mm-ecu-cm2670e1-mt-1593">
+        <SHORT-NAME>ECU_CM2670E1_MT_1593</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1593</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1599" OID="id-mm-ecu-cm2670e1-mt-1599">
+        <SHORT-NAME>ECU_CM2670E1_MT_1599</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1599</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1618" OID="id-mm-ecu-cm2670e1-mt-1618">
+        <SHORT-NAME>ECU_CM2670E1_MT_1618</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1618</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1619" OID="id-mm-ecu-cm2670e1-mt-1619">
+        <SHORT-NAME>ECU_CM2670E1_MT_1619</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1619</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1620" OID="id-mm-ecu-cm2670e1-mt-1620">
+        <SHORT-NAME>ECU_CM2670E1_MT_1620</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1620</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1621" OID="id-mm-ecu-cm2670e1-mt-1621">
+        <SHORT-NAME>ECU_CM2670E1_MT_1621</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1621</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1623" OID="id-mm-ecu-cm2670e1-mt-1623">
+        <SHORT-NAME>ECU_CM2670E1_MT_1623</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1623</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1624" OID="id-mm-ecu-cm2670e1-mt-1624">
+        <SHORT-NAME>ECU_CM2670E1_MT_1624</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1624</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1625" OID="id-mm-ecu-cm2670e1-mt-1625">
+        <SHORT-NAME>ECU_CM2670E1_MT_1625</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1625</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1626" OID="id-mm-ecu-cm2670e1-mt-1626">
+        <SHORT-NAME>ECU_CM2670E1_MT_1626</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1626</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1627" OID="id-mm-ecu-cm2670e1-mt-1627">
+        <SHORT-NAME>ECU_CM2670E1_MT_1627</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1627</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1628" OID="id-mm-ecu-cm2670e1-mt-1628">
+        <SHORT-NAME>ECU_CM2670E1_MT_1628</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1628</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1629" OID="id-mm-ecu-cm2670e1-mt-1629">
+        <SHORT-NAME>ECU_CM2670E1_MT_1629</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1629</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1630" OID="id-mm-ecu-cm2670e1-mt-1630">
+        <SHORT-NAME>ECU_CM2670E1_MT_1630</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1630</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1646" OID="id-mm-ecu-cm2670e1-mt-1646">
+        <SHORT-NAME>ECU_CM2670E1_MT_1646</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1646</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1647" OID="id-mm-ecu-cm2670e1-mt-1647">
+        <SHORT-NAME>ECU_CM2670E1_MT_1647</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1647</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1648" OID="id-mm-ecu-cm2670e1-mt-1648">
+        <SHORT-NAME>ECU_CM2670E1_MT_1648</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1648</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1649" OID="id-mm-ecu-cm2670e1-mt-1649">
+        <SHORT-NAME>ECU_CM2670E1_MT_1649</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1649</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1650" OID="id-mm-ecu-cm2670e1-mt-1650">
+        <SHORT-NAME>ECU_CM2670E1_MT_1650</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1650</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1651" OID="id-mm-ecu-cm2670e1-mt-1651">
+        <SHORT-NAME>ECU_CM2670E1_MT_1651</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1651</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1759" OID="id-mm-ecu-cm2670e1-mt-1759">
+        <SHORT-NAME>ECU_CM2670E1_MT_1759</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1759</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1780" OID="id-mm-ecu-cm2670e1-mt-1780">
+        <SHORT-NAME>ECU_CM2670E1_MT_1780</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1780</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1783" OID="id-mm-ecu-cm2670e1-mt-1783">
+        <SHORT-NAME>ECU_CM2670E1_MT_1783</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1783</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1809" OID="id-mm-ecu-cm2670e1-mt-1809">
+        <SHORT-NAME>ECU_CM2670E1_MT_1809</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1809</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1826" OID="id-mm-ecu-cm2670e1-mt-1826">
+        <SHORT-NAME>ECU_CM2670E1_MT_1826</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1826</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2670e1-mt-1911" OID="id-mm-ecu-cm2670e1-mt-1911">
+        <SHORT-NAME>ECU_CM2670E1_MT_1911</SHORT-NAME>
+        <LONG-NAME>CM2670E1 module 1911</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2670E1" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2670e1-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

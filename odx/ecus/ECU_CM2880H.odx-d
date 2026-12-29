@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2880h" OID="id-mm-container-cm2880h">
+    <SHORT-NAME>ECU_CM2880H</SHORT-NAME>
+    <LONG-NAME>CM2880H</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2880h-bv" OID="id-mm-ecu-cm2880h-bv">
+        <SHORT-NAME>ECU_CM2880H</SHORT-NAME>
+        <LONG-NAME>CM2880H</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2880H. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2880h-mt-1423" OID="id-mm-ecu-cm2880h-mt-1423">
+        <SHORT-NAME>ECU_CM2880H_MT_1423</SHORT-NAME>
+        <LONG-NAME>CM2880H module 1423</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2880H" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2880h-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2880h-mt-1749" OID="id-mm-ecu-cm2880h-mt-1749">
+        <SHORT-NAME>ECU_CM2880H_MT_1749</SHORT-NAME>
+        <LONG-NAME>CM2880H module 1749</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2880H" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2880h-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

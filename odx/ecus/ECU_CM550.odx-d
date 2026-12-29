@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm550" OID="id-mm-container-cm550">
+    <SHORT-NAME>ECU_CM550</SHORT-NAME>
+    <LONG-NAME>CM550</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm550-bv" OID="id-mm-ecu-cm550-bv">
+        <SHORT-NAME>ECU_CM550</SHORT-NAME>
+        <LONG-NAME>CM550</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM550. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g18" xsi:type="ECU-SHARED-DATA-REF"/>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g69" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm550-mt-0" OID="id-mm-ecu-cm550-mt-0">
+        <SHORT-NAME>ECU_CM550_MT_0</SHORT-NAME>
+        <LONG-NAME>CM550 module 0</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM550" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm550-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm550-mt-18" OID="id-mm-ecu-cm550-mt-18">
+        <SHORT-NAME>ECU_CM550_MT_18</SHORT-NAME>
+        <LONG-NAME>CM550 module 18</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM550" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm550-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm550-mt-50" OID="id-mm-ecu-cm550-mt-50">
+        <SHORT-NAME>ECU_CM550_MT_50</SHORT-NAME>
+        <LONG-NAME>CM550 module 50</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM550" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm550-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm550-mt-51" OID="id-mm-ecu-cm550-mt-51">
+        <SHORT-NAME>ECU_CM550_MT_51</SHORT-NAME>
+        <LONG-NAME>CM550 module 51</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM550" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm550-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm550-mt-69" OID="id-mm-ecu-cm550-mt-69">
+        <SHORT-NAME>ECU_CM550_MT_69</SHORT-NAME>
+        <LONG-NAME>CM550 module 69</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM550" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm550-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm550-mt-80" OID="id-mm-ecu-cm550-mt-80">
+        <SHORT-NAME>ECU_CM550_MT_80</SHORT-NAME>
+        <LONG-NAME>CM550 module 80</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM550" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm550-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

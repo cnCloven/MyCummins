@@ -1,0 +1,17 @@
+{
+  "J1939": {
+    "hasFreezeFrame": false,
+    "parameters": [],
+    "note": "没有冻结帧：parseSnapshotData（RVA 0x00A5AD50）与 parseSnapshotDataForGTIS5（RVA 0x00A5CA30）中未观察到 J1939 的参数名、单位及首次值/末次值的起点、长度、移位、掩码、比例。"
+  },
+  "J1708": {
+    "hasFreezeFrame": false,
+    "parameters": [],
+    "note": "没有冻结帧：parseSnapshotData（RVA 0x00A5AD50）与 parseSnapshotDataForGTIS5（RVA 0x00A5CA30）中未观察到 J1708 的参数名、单位及首次值/末次值的起点、长度、移位、掩码、比例。"
+  },
+  "UDS": {
+    "hasFreezeFrame": false,
+    "parameters": [],
+    "note": "没有冻结帧：parseSnapshotData（RVA 0x00A5AD50）与 parseSnapshotDataForGTIS5（RVA 0x00A5CA30）是通用快照解析器，未观察到 UDS 的冻结帧参数名、单位、字节起点、长度、移位、掩码或比例。"
+  }
+}

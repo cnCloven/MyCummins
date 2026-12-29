@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm400" OID="id-mm-container-cm400">
+    <SHORT-NAME>ECU_CM400</SHORT-NAME>
+    <LONG-NAME>CM400</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm400-bv" OID="id-mm-ecu-cm400-bv">
+        <SHORT-NAME>ECU_CM400</SHORT-NAME>
+        <LONG-NAME>CM400</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM400. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g5" xsi:type="ECU-SHARED-DATA-REF"/>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g61" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm400-mt-0" OID="id-mm-ecu-cm400-mt-0">
+        <SHORT-NAME>ECU_CM400_MT_0</SHORT-NAME>
+        <LONG-NAME>CM400 module 0</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM400" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm400-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm400-mt-5" OID="id-mm-ecu-cm400-mt-5">
+        <SHORT-NAME>ECU_CM400_MT_5</SHORT-NAME>
+        <LONG-NAME>CM400 module 5</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM400" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm400-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm400-mt-61" OID="id-mm-ecu-cm400-mt-61">
+        <SHORT-NAME>ECU_CM400_MT_61</SHORT-NAME>
+        <LONG-NAME>CM400 module 61</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM400" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm400-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>

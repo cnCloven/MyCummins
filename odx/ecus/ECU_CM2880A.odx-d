@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx_220.xsd">
+  <DIAG-LAYER-CONTAINER ID="id-mm-container-cm2880a" OID="id-mm-container-cm2880a">
+    <SHORT-NAME>ECU_CM2880A</SHORT-NAME>
+    <LONG-NAME>CM2880A</LONG-NAME>
+    <BASE-VARIANTS>
+      <BASE-VARIANT ID="id-mm-ecu-cm2880a-bv" OID="id-mm-ecu-cm2880a-bv">
+        <SHORT-NAME>ECU_CM2880A</SHORT-NAME>
+        <LONG-NAME>CM2880A</LONG-NAME>
+        <DESC>
+          <p>ECU base variant CM2880A. Protocol unconfirmed; no protocol parent reference. DTC definitions are referenced from the shared layer and are not copied here.</p>
+        </DESC>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="MyCummins_SD" DOCTYPE="CONTAINER" ID-REF="id-mm-sd-g135" xsi:type="ECU-SHARED-DATA-REF"/>
+        </PARENT-REFS>
+      </BASE-VARIANT>
+    </BASE-VARIANTS>
+    <ECU-VARIANTS>
+      <ECU-VARIANT ID="id-mm-ecu-cm2880a-mt-1030" OID="id-mm-ecu-cm2880a-mt-1030">
+        <SHORT-NAME>ECU_CM2880A_MT_1030</SHORT-NAME>
+        <LONG-NAME>CM2880A module 1030</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2880A" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2880a-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2880a-mt-1194" OID="id-mm-ecu-cm2880a-mt-1194">
+        <SHORT-NAME>ECU_CM2880A_MT_1194</SHORT-NAME>
+        <LONG-NAME>CM2880A module 1194</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2880A" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2880a-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+      <ECU-VARIANT ID="id-mm-ecu-cm2880a-mt-1222" OID="id-mm-ecu-cm2880a-mt-1222">
+        <SHORT-NAME>ECU_CM2880A_MT_1222</SHORT-NAME>
+        <LONG-NAME>CM2880A module 1222</LONG-NAME>
+        <PARENT-REFS>
+          <PARENT-REF DOCREF="ECU_CM2880A" DOCTYPE="CONTAINER" ID-REF="id-mm-ecu-cm2880a-bv" xsi:type="BASE-VARIANT-REF"/>
+        </PARENT-REFS>
+      </ECU-VARIANT>
+    </ECU-VARIANTS>
+  </DIAG-LAYER-CONTAINER>
+</ODX>
